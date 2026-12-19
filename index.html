@@ -1,126 +1,53 @@
+<!-- 框架A -->
 <!DOCTYPE html>
-<!-- saved from url=(0173)http://127.0.0.1:5500/%E4%BA%82%E4%B8%96%E7%A4%BE%E6%9C%83%E6%BC%94%E5%8C%96%E9%8C%84%20v2.0%EF%BC%88%E5%95%86%E6%A5%AD%E6%B8%AC%E8%A9%A6%E7%89%88%EF%BC%89%E3%80%8Bgame.html -->
-<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<title>亂世社會演化錄 v2.2 - 古風美術與29兵種完全體</title>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>亂世社會演化錄 v2.3 - 泡麵三國沙盒版</title>
 <style>
-:root{--bg:#0f172a;--panel:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--accent:#f59e0b;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7}
-*{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft JhengHei",sans-serif}
+:root{--bg:#120d0a;--panel:#1f1611;--border:#5c3d28;--text:#fef3c7;--muted:#d6b88d;--accent:#f59e0b;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
-button{cursor:pointer;border:none;border-radius:6px;padding:5px 10px;font-weight:bold;transition:filter .15s}button:hover{filter:brightness(1.15)}
-input,select{background:#0f172a;color:#fff;border:1px solid var(--border);padding:5px 8px;border-radius:6px}
-#login{position:fixed;inset:0;background:radial-gradient(circle at center,#1e293b 0%,#020617 100%);display:flex;align-items:center;justify-content:center;z-index:99}
-.box{background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:26px;width:370px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.6)}
-header{background:var(--panel);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);gap:6px;flex-wrap:wrap}
-.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:#334155}
-.pwrap{width:75px;height:8px;background:#334155;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle}
-.pbar{height:100%;background:var(--green);width:0%}
-.main{flex:1;display:grid;grid-template-columns:280px 1fr 290px;overflow:hidden}
-.side{background:var(--panel);padding:8px;overflow-y:auto;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
-.side.right{border-right:none;border-left:1px solid var(--border)}
-.card{background:#0f172a;border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;line-height:1.5}
-.card h3{font-size:12px;color:var(--accent);margin-bottom:5px;border-bottom:1px solid #1e293b;padding-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+button{cursor:pointer;border:1px solid #785032;border-radius:5px;padding:5px 10px;font-weight:bold;touch-action:manipulation}button:hover{filter:brightness(1.15)}
+input,select{background:#120d0a;color:#fef3c7;border:1px solid var(--border);padding:5px 8px;border-radius:5px}
+#login{position:fixed;inset:0;background:radial-gradient(circle,#2b1b12 0%,#0a0604 100%);display:flex;align-items:center;justify-content:center;z-index:99;padding:12px}
+.box{background:var(--panel);border:2px solid var(--accent);border-radius:12px;padding:24px;width:360px;max-width:100%;text-align:center;box-shadow:0 0 30px rgba(245,158,11,0.25)}
+header{background:linear-gradient(180deg,#2c1e16 0%,#1a110c 100%);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--border);gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:4px;background:#3a2618;border:1px solid #6b462b}
+.pwrap{width:70px;height:8px;background:#120d0a;border:1px solid var(--border);border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle}
+.pbar{height:100%;background:var(--accent);width:0%}
+.main{flex:1;display:grid;grid-template-columns:275px 1fr 285px;overflow:hidden}
+.side{background:var(--panel);padding:8px;overflow-y:auto;border-right:2px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.side.right{border-right:none;border-left:2px solid var(--border)}
+.card{background:#160f0b;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:12px;line-height:1.5}
+.card h3{font-size:12px;color:var(--accent);margin-bottom:5px;border-bottom:1px solid #3a2618;padding-bottom:3px;display:flex;justify-content:space-between;align-items:center}
 .rrow{display:flex;justify-content:space-between;margin-bottom:3px}.plus{color:var(--green)}.minus{color:var(--red)}
-.vitem{padding:5px 7px;border-radius:6px;background:#1e293b;margin-bottom:4px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.vitem:hover,.vitem.sel{border:1px solid var(--accent);background:#263349}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50}
-.mcard{background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:16px;width:760px;max-width:95vw;max-height:86vh;overflow-y:auto}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:8px}
-.tbox{background:#0f172a;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:11px;display:flex;flex-direction:column;justify-content:space-between}
+.vitem{padding:6px 8px;border-radius:5px;background:#241913;border:1px solid #3a2618;margin-bottom:4px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.vitem:hover,.vitem.sel{border:1px solid var(--accent);background:#362419}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:8px}
+.mcard{background:var(--panel);border:2px solid var(--accent);border-radius:8px;padding:14px;width:760px;max-width:100%;max-height:88vh;overflow-y:auto}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;margin-top:8px}
+.tbox{background:#160f0b;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:11px;display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:900px){body{height:auto;min-height:100vh;overflow-y:auto}.main{display:flex;flex-direction:column;overflow:visible}.side,.side.right{border:none;border-bottom:2px solid var(--border);overflow:visible}#cv{height:52vh!important;min-height:320px;touch-action:none}}
 </style>
 </head>
 <body>
-<div id="login" style="display: none;"><div class="box">
-  <h2 style="color:var(--accent);margin-bottom:6px">⚔️ 亂世社會演化錄 v2.2</h2>
-  <p style="font-size:12px;color:var(--muted);margin-bottom:14px">古風城建沙盒 × 泡麵三國29兵種完全體</p>
-  <input id="acc" placeholder="輸入暱稱 (GM請輸入 WOWLL)" style="width:92%;margin-bottom:12px;padding:8px">
+<div id="login"><div class="box">
+  <h2 style="color:var(--accent);margin-bottom:6px">⚔️ 亂世社會演化錄 v2.3</h2>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:14px">泡麵三國沙盒版 × 99×99國戰大地圖</p>
+  <input id="acc" placeholder="輸入主公名號 (GM請輸入 WOWLL)" style="width:92%;margin-bottom:12px;padding:8px">
   <div style="display:flex;gap:8px">
     <button style="flex:1;background:var(--green);color:#000;padding:8px" onclick="start(false)">一般玩家登入</button>
     <button style="flex:1;background:var(--accent);color:#000;padding:8px" onclick="start(true)">GM 後台登入</button>
   </div>
   <p id="err" style="color:var(--red);font-size:12px;display:none;margin-top:8px">GM帳號僅限 WOWLL！</p>
 </div></div>
-
 <header>
-  <div><strong style="color:var(--accent)">🏛️ 亂世社會演化錄</strong> <span id="roleTag" class="badge">👑 GM: WOWLL</span> <span id="regTag" class="badge" style="background:#1d4ed8">原始無政府聚落</span> <span id="cityTag" class="badge" style="background:#065f46">基本城池 Lv.1</span></div>
-  <div style="background:#0f172a;padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:12px">
-    <strong id="yr" style="color:var(--accent)">第 1 年</strong> <div class="pwrap"><div class="pbar" id="pbar" style="width: 45.6667%;"></div></div> <span id="sec" style="color:var(--muted);font-size:11px">27/60s</span>
-    <button id="pBtn" style="background:#334155;color:#fff;font-size:11px;padding:2px 6px" onclick="togglePause()">⏸ 暫停</button>
-    <button style="background:var(--blue);color:#fff;font-size:11px;padding:2px 6px" onclick="nextYr()">⏩ +1年</button>
-  </div>
-  <div style="display:flex;align-items:center;gap:4px">
-    <span id="saveTime" style="font-size:11px;color:var(--green);margin-right:4px">尚未存檔</span>
-    <button style="background:var(--green);color:#000;font-size:11px" onclick="save(false)">💾 存檔</button>
-    <button style="background:#0284c7;color:#fff;font-size:11px" onclick="exportSave()">📤 匯出</button>
-    <button style="background:#475569;color:#fff;font-size:11px" onclick="document.getElementById('fileIn').click()">📥 讀檔</button>
-    <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importSave(event)">
-    <button style="background:#334155;color:#fff;font-size:11px" onclick="resetSave()">🔄 重置</button>
-    <button id="gmBtn" style="background: var(--accent); color: rgb(0, 0, 0); font-size: 11px; display: inline-block;" onclick="openGM()">⚙️ GM後台</button>
-  </div>
-</header>
-
-<div class="main">
-  <div class="side">
-    <div class="card"><h3>📦 城池資源 (年增加 / 年消耗)</h3><div id="resBox"><div class="rrow"><span>🌾 糧食: <strong>300</strong></span><span><span class="plus">+45</span> / <span class="minus">-40</span></span></div><div class="rrow"><span>🪵 木頭: <strong>250</strong></span><span><span class="plus">+20</span> / <span class="minus">-8</span></span></div><div class="rrow"><span>🪨 石頭: <strong>200</strong></span><span><span class="plus">+15</span> / <span class="minus">-6</span></span></div></div></div>
-    <div class="card"><h3>👥 人口加減明細與領地</h3>
-      <div class="rrow"><span>城內平民 / 現役軍隊</span><strong id="popTot">30 人 / 10 兵</strong></div>
-      <div class="rrow"><span>民心安定 / 領地範圍</span><strong id="moraleVal">70 / 145步</strong></div>
-      <div class="rrow"><span>開拓錦囊 (Lv.5滿級領)</span><strong style="color:var(--accent)" id="kitInfo">0 個</strong></div>
-      <hr style="border-color:#1e293b;margin:4px 0">
-      <div id="popLog" style="font-size:11px;color:var(--muted)">尚無年度人口變動明細</div>
-    </div>
-    <div class="card"><h3>🏰 城內建設與招兵處</h3>
-      <div id="bldList" style="font-size:11px;margin-bottom:4px">• <a href="javascript:void(0)" style="color:#cbd5e1;text-decoration:underline" onclick="openBld(0)">基本城池官府 (Lv.1)</a><br>• <a href="javascript:void(0)" style="color:#cbd5e1;text-decoration:underline" onclick="openBld(1)">招兵處(兵營) (Lv.1)</a><br>• <a href="javascript:void(0)" style="color:#cbd5e1;text-decoration:underline" onclick="openBld(2)">城內農田 (Lv.1)</a><br>• <a href="javascript:void(0)" style="color:#cbd5e1;text-decoration:underline" onclick="openBld(3)">民居聚落 (Lv.1)</a><br>• <a href="javascript:void(0)" style="color:#cbd5e1;text-decoration:underline" onclick="openBld(4)">木石工坊 (Lv.1)</a></div>
-      <div id="queueBox" style="font-size:11px;color:var(--accent);margin-bottom:6px;line-height:1.5"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
-        <button style="background:var(--accent);color:#000;font-size:11px" onclick="openBld(0)">⬆️ 升級官府</button>
-        <button style="background:var(--blue);color:#fff;font-size:11px" onclick="openTroops()">⚔️ 29兵種圖鑑</button>
-        <button style="background:var(--purple);color:#fff;font-size:11px" onclick="addGen()">🎖️ 拔擢名將</button>
-        <button style="background:#059669;color:#fff;font-size:11px" onclick="useKit()">🚩 開拓新分城</button>
-        <button style="background:#eab308;color:#000;font-size:11px;grid-column:span 2" onclick="openMarket()">⚖️ 黃金交易中心 &amp; 寶箱倉庫</button>
-      </div>
-    </div>
-    <div class="card"><h3><span>🐎 現役部隊 (<span id="mCnt">0</span>/5)</span><button style="background:#eab308;color:#000;font-size:10px;padding:2px 6px" onclick="openReports()">📜 戰報日記(<span id="repBtnCnt">0</span>)</button></h3><div id="marchBox" style="font-size:11px">待命兵力: <strong>10</strong> ｜ 黃金: <strong style="color:#facc15">100兩</strong> ｜ 裝備: <strong>3件</strong><br>目前無行軍部隊</div></div>
-  </div>
-
-  <div style="display:flex;flex-direction:column;overflow:hidden">
-    <div style="background:#0f172a;padding:5px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <button id="bIn" style="background:var(--blue);color:#fff;font-size:11px" onclick="swView('in')">🏘️ 城內：古風城池與村民生活</button>
-        <button id="bOut" style="background:#1e293b;color:#fff;font-size:11px" onclick="swView('out')">🗺️ 城外：山川資源與匪寨沙盤</button>
-      </div>
-      <div style="font-size:11px;color:var(--muted)">滾輪縮放/拖曳 ｜ <span id="zLbl">100%</span> <button style="padding:2px 6px;font-size:11px;background:#334155;color:#fff" onclick="cam={x:0,y:0,z:1};document.getElementById('zLbl').textContent='100%'">重置視角</button></div>
-    </div>
-    <canvas id="cv" style="flex:1;background:#0c1917;cursor:grab" width="380" height="610"></canvas>
-    <div style="height:150px;background:var(--panel);border-top:1px solid var(--border);padding:6px 10px;display:flex;flex-direction:column;gap:5px">
-      <div id="log" style="flex:1;overflow-y:auto;background:#0f172a;padding:6px;font-size:12px;border-radius:6px;border:1px solid var(--border)"><div style="margin-bottom:4px;border-bottom:1px dashed #1e293b;padding-bottom:2px">👋 歡迎進入《亂世社會演化錄 v2.2》！古風城建美術與29兵種圖鑑已全面升級。</div></div>
-      <div style="display:flex;gap:6px"><input id="cmd" placeholder="輸入指令與城內人事物互動（如：招募流亡醫者、調查黑巫師、實行共產分配、召開公民議會）" style="flex:1" onkeydown="if(event.key==='Enter')talk()"><button style="background:var(--accent);color:#000" onclick="talk()">頒布 / 對話</button></div>
-    </div>
-  </div>
-
-  <div class="side right">
-    <div class="card" id="vCard" style="display:none;border-color:var(--accent)">
-      <h3><span>🔍 人物／武將與神兵裝備</span><span style="cursor:pointer;color:var(--muted)" onclick="selVid=null;document.getElementById('vCard').style.display='none';ui()">✕</span></h3>
-      <div id="vDetail" style="font-size:11px"></div>
-    </div>
-    <div class="card" style="flex:1"><h3>📜 村民與武將名錄 (<span id="rCnt">5</span>)</h3><p style="font-size:11px;color:var(--muted);margin-bottom:5px">點擊姓名定位座標、穿戴神兵與看關係</p><div id="roster"><div class="vitem " onclick="focusP('p_1797481363523f2f')"><div><strong>👤 林長老</strong> <span style="color:var(--muted);font-size:11px">(村中長老)</span></div><span style="color:var(--accent);font-size:11px">定位 ➔</span></div><div class="vitem " onclick="focusP('p_1797481363523a5e')"><div><strong>⚔️ 趙子龍</strong> <span style="color:var(--muted);font-size:11px">(先鋒武將)</span></div><span style="color:var(--accent);font-size:11px">定位 ➔</span></div><div class="vitem " onclick="focusP('p_17974813635232bd')"><div><strong>⚔️ 黃月英</strong> <span style="color:var(--muted);font-size:11px">(軍師工匠)</span></div><span style="color:var(--accent);font-size:11px">定位 ➔</span></div><div class="vitem " onclick="focusP('p_1797481363523n06')"><div><strong>👤 張阿土</strong> <span style="color:var(--muted);font-size:11px">(農夫)</span></div><span style="color:var(--accent);font-size:11px">定位 ➔</span></div><div class="vitem " onclick="focusP('p_1797481363523wxj')"><div><strong>👤 蘇春花</strong> <span style="color:var(--muted);font-size:11px">(採藥女)</span></div><span style="color:var(--accent);font-size:11px">定位 ➔</span></div></div></div>
-  </div>
-</div>
-
-<div class="modal" id="tModal"><div class="mcard">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h3>⚔️ 招兵處與 29 兵種轉職圖鑑 (T0→T3)</h3><button style="background:#334155;color:#fff" onclick="document.getElementById('tModal').style.display='none'">關閉</button></div>
-  <div id="tTabs" style="display:flex;gap:5px;margin:6px 0;flex-wrap:wrap"></div>
-  <div class="tgrid" id="tList"></div>
-</div></div>
-
-<div class="modal" id="gModal" style="display: flex;"><div class="mcard" style="width:440px">
-  <h3 style="color:var(--accent)">⚙️ GM 後台數值控制台 (帳號: WOWLL)</h3><br>
-  每年秒數：<input id="gSec" type="number" value="60" style="width:80px"> ｜ 瘟疫機率%：<input id="gPlg" type="number" value="15" style="width:70px"><br><br>
-<header>
-  <div><strong style="color:var(--accent)">🏛️ 亂世社會演化錄</strong> <span id="roleTag" class="badge"></span> <span id="regTag" class="badge" style="background:#1d4ed8">原始無政府聚落</span> <span id="cityTag" class="badge" style="background:#065f46">基本城池 Lv.1</span></div>
-  <div style="background:#0f172a;padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:12px">
+  <div><strong style="color:var(--accent)">🏯 泡麵三國沙盒</strong> <span id="roleTag" class="badge"></span> <span id="regTag" class="badge" style="background:#7c2d12">原始無政府聚落</span> <span id="cityTag" class="badge" style="background:#065f46">基本城池 Lv.1</span></div>
+  <div style="background:#120d0a;padding:3px 8px;border-radius:5px;border:1px solid var(--border);font-size:12px">
     <strong id="yr" style="color:var(--accent)">第 1 年</strong> <div class="pwrap"><div class="pbar" id="pbar"></div></div> <span id="sec" style="color:var(--muted);font-size:11px">0/60s</span>
-    <button id="pBtn" style="background:#334155;color:#fff;font-size:11px;padding:2px 6px" onclick="togglePause()">⏸ 暫停</button>
+    <button id="pBtn" style="background:#3a2618;color:#fff;font-size:11px;padding:2px 6px" onclick="togglePause()">⏸ 暫停</button>
     <button style="background:var(--blue);color:#fff;font-size:11px;padding:2px 6px" onclick="nextYr()">⏩ +1年</button>
   </div>
   <div style="display:flex;align-items:center;gap:4px">
@@ -129,21 +56,20 @@ header{background:var(--panel);padding:6px 12px;display:flex;justify-content:spa
     <button style="background:#0284c7;color:#fff;font-size:11px" onclick="exportSave()">📤 匯出</button>
     <button style="background:#475569;color:#fff;font-size:11px" onclick="document.getElementById('fileIn').click()">📥 讀檔</button>
     <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importSave(event)">
-    <button style="background:#334155;color:#fff;font-size:11px" onclick="resetSave()">🔄 重置</button>
+    <button style="background:#3a2618;color:#fff;font-size:11px" onclick="resetSave()">🔄 重置</button>
     <button id="gmBtn" style="background:var(--accent);color:#000;font-size:11px;display:none" onclick="openGM()">⚙️ GM後台</button>
   </div>
 </header>
-
 <div class="main">
   <div class="side">
-    <div class="card"><h3>📦 城池資源 (年增加 / 年消耗)</h3><div id="resBox"></div></div>
-    <div class="card"><h3>👥 人口加減明細與領地</h3>
+    <div class="card" id="resCard"><h3>📦 城池國庫 (年產出 / 年消耗)</h3><div id="resBox"></div></div>
+    <div class="card"><h3>👥 人口民心與疆域</h3>
       <div class="rrow"><span>城內平民 / 現役軍隊</span><strong id="popTot">30 人 / 10 兵</strong></div>
       <div class="rrow"><span>民心安定 / 領地範圍</span><strong id="moraleVal">70 / 145步</strong></div>
       <div class="rrow"><span>開拓錦囊 (Lv.5滿級領)</span><strong style="color:var(--accent)" id="kitInfo">0 個</strong></div>
-      <hr style="border-color:#1e293b;margin:4px 0"><div id="popLog" style="font-size:11px;color:var(--muted)">尚無年度人口變動明細</div>
+      <hr style="border-color:#3a2618;margin:4px 0"><div id="popLog" style="font-size:11px;color:var(--muted)">尚無年度人口變動明細</div>
     </div>
-    <div class="card"><h3>🏰 城內建設與招兵處</h3>
+    <div class="card" id="bldCard"><h3>🏰 內政建設與招兵處</h3>
       <div id="bldList" style="font-size:11px;margin-bottom:4px"></div>
       <div id="queueBox" style="font-size:11px;color:var(--accent);margin-bottom:6px;line-height:1.5"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
@@ -151,23 +77,28 @@ header{background:var(--panel);padding:6px 12px;display:flex;justify-content:spa
         <button style="background:var(--blue);color:#fff;font-size:11px" onclick="openTroops()">⚔️ 29兵種圖鑑</button>
         <button style="background:var(--purple);color:#fff;font-size:11px" onclick="addGen()">🎖️ 拔擢名將</button>
         <button style="background:#059669;color:#fff;font-size:11px" onclick="useKit()">🚩 開拓新分城</button>
-        <button style="background:#eab308;color:#000;font-size:11px;grid-column:span 2" onclick="openMarket()">⚖️ 黃金交易中心 &amp; 寶箱倉庫</button>
+        <button style="background:#f97316;color:#fff;font-size:11px" onclick="openForge()">⚒️ 神兵鍛造屋</button>
+        <button style="background:#eab308;color:#000;font-size:11px" onclick="openMarket()">⚖️ 拍賣與寶箱</button>
       </div>
     </div>
-    <div class="card"><h3><span>🐎 現役部隊 (<span id="mCnt">0</span>/5)</span><button style="background:#eab308;color:#000;font-size:10px;padding:2px 6px" onclick="openReports()">📜 戰報日記(<span id="repBtnCnt">0</span>)</button></h3><div id="marchBox" style="font-size:11px"></div></div>
+    <div class="card"><h3><span>🐎 軍情部隊 (<span id="mCnt">0</span>/5)</span><button style="background:#eab308;color:#000;font-size:10px;padding:2px 6px" onclick="openReports()">📜 戰報日記(<span id="repBtnCnt">0</span>)</button></h3><div id="marchBox" style="font-size:11px"></div></div>
   </div>
+<!-- 框架A -->
+<!-- 框架B -->
   <div style="display:flex;flex-direction:column;overflow:hidden">
-    <div style="background:#0f172a;padding:5px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+    <div style="background:#1a110c;padding:5px 10px;border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px">
       <div>
-        <button id="bIn" style="background:var(--blue);color:#fff;font-size:11px" onclick="swView('in')">🏘️ 城內：古風城池與村民生活</button>
-        <button id="bOut" style="background:#1e293b;color:#fff;font-size:11px" onclick="swView('out')">🗺️ 城外：山川資源與匪寨沙盤</button>
+        <button id="bIn" style="background:var(--blue);color:#fff;font-size:11px" onclick="swView('in')">🏘️ 城內(14建築)</button>
+        <button id="bRes" style="background:#2c1e16;color:#fff;font-size:11px" onclick="swView('res')">🌾 城外(14資源田)</button>
+        <button id="bOut" style="background:#2c1e16;color:#fff;font-size:11px" onclick="swView('out')">🗺️ 世界(99×99)</button>
+        <button style="background:#0284c7;color:#fff;font-size:11px" onclick="askJump()">📍 跳轉</button>
       </div>
-      <div style="font-size:11px;color:var(--muted)">滾輪縮放/拖曳 ｜ <span id="zLbl">100%</span> <button style="padding:2px 6px;font-size:11px;background:#334155;color:#fff" onclick="cam={x:0,y:0,z:1};document.getElementById('zLbl').textContent='100%'">重置視角</button></div>
+      <div style="font-size:11px;color:var(--muted)"><span id="zLbl">100%</span> <button style="padding:2px 6px;font-size:11px;background:#3a2618;color:#fff" onclick="cam={x:0,y:0,z:1};document.getElementById('zLbl').textContent='100%'">重置視角</button></div>
     </div>
     <canvas id="cv" style="flex:1;background:#0c1917;cursor:grab"></canvas>
-    <div style="height:150px;background:var(--panel);border-top:1px solid var(--border);padding:6px 10px;display:flex;flex-direction:column;gap:5px">
-      <div id="log" style="flex:1;overflow-y:auto;background:#0f172a;padding:6px;font-size:12px;border-radius:6px;border:1px solid var(--border)"></div>
-      <div style="display:flex;gap:6px"><input id="cmd" placeholder="輸入指令（如：招募流亡醫者、調查黑巫師、實行共產分配、召開公民議會）" style="flex:1" onkeydown="if(event.key==='Enter')talk()"><button style="background:var(--accent);color:#000" onclick="talk()">頒布 / 對話</button></div>
+    <div style="height:150px;background:var(--panel);border-top:2px solid var(--border);padding:6px 10px;display:flex;flex-direction:column;gap:5px">
+      <div id="log" style="flex:1;overflow-y:auto;background:#120d0a;padding:6px;font-size:12px;border-radius:5px;border:1px solid var(--border)"></div>
+      <div style="display:flex;gap:6px"><input id="cmd" placeholder="輸入指令（如：寺院祈福、招募名將、實行共產分配、召開公民議會）" style="flex:1" onkeydown="if(event.key==='Enter')talk()"><button style="background:var(--accent);color:#000" onclick="talk()">頒布 / 對話</button></div>
     </div>
   </div>
   <div class="side right">
@@ -175,12 +106,12 @@ header{background:var(--panel);padding:6px 12px;display:flex;justify-content:spa
       <h3><span>🔍 人物／武將與神兵裝備</span><span style="cursor:pointer;color:var(--muted)" onclick="selVid=null;document.getElementById('vCard').style.display='none';ui()">✕</span></h3>
       <div id="vDetail" style="font-size:11px"></div>
     </div>
-    <div class="card" style="flex:1"><h3>📜 村民與武將名錄 (<span id="rCnt">0</span>)</h3><p style="font-size:11px;color:var(--muted);margin-bottom:5px">點擊姓名定位座標、穿戴神兵與看關係</p><div id="roster"></div></div>
+    <div class="card" style="flex:1"><h3>📜 村民與武將名錄 (<span id="rCnt">0</span>)</h3><p style="font-size:11px;color:var(--muted);margin-bottom:5px">點擊姓名定位座標、一鍵裝備與看關係</p><div id="roster"></div></div>
   </div>
 </div>
 
 <div class="modal" id="tModal"><div class="mcard">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h3>⚔️ 招兵處與 29 兵種轉職圖鑑 (T0→T3)</h3><button style="background:#334155;color:#fff" onclick="document.getElementById('tModal').style.display='none'">關閉</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>⚔️ 招兵處與 29 兵種轉職圖鑑 (T0→T3)</h3><button style="background:#3a2618;color:#fff" onclick="document.getElementById('tModal').style.display='none'">關閉</button></div>
   <div id="tTabs" style="display:flex;gap:5px;margin:6px 0;flex-wrap:wrap"></div>
   <div class="tgrid" id="tList"></div>
 </div></div>
@@ -189,7 +120,7 @@ header{background:var(--panel);padding:6px 12px;display:flex;justify-content:spa
   <h3 style="color:var(--accent)">⚙️ GM 後台數值控制台 (帳號: WOWLL)</h3><br>
   每年秒數：<input id="gSec" type="number" value="60" style="width:80px"> ｜ 瘟疫機率%：<input id="gPlg" type="number" value="15" style="width:70px"><br><br>
   資源產出倍率：<input id="gProd" type="number" step="0.2" value="1" style="width:70px"> ｜ 戰利品倍率：<input id="gLoot" type="number" step="0.2" value="1" style="width:70px"><br><br>
-  <button style="background:var(--green);color:#000;font-size:11px" onclick="S.food+=500;S.wood+=500;S.stone+=500;S.kits++;ui()">💰 +500全資源 &amp; +1錦囊</button>
+  <button style="background:var(--green);color:#000;font-size:11px" onclick="S.food+=500;S.wood+=500;S.stone+=500;S.kits++;ui()">💰 +500全資源 & +1錦囊</button>
   <button style="background:#3b82f6;color:#fff;font-size:11px" onclick="if(S.buildQ)S.buildQ.rem=0.1;if(S.resQ)S.resQ.rem=0.1;document.getElementById('gModal').style.display='none';">⚡ 秒完建造/研發</button>
   <button style="background:var(--purple);color:#fff;font-size:11px" onclick="S.bag.push({slot:'weapon',name:'方天畫戟',bonus:45},{slot:'mount',name:'赤兔神駒',bonus:12});ui()">🗡️ 掉神兵坐騎</button><br>
   <button style="background:var(--red);color:#fff;font-size:11px;margin-top:6px;width:100%" onclick="gmMaxAll()">👑 一鍵資源 / 建築Lv.5 / 29兵種全滿 (測試專用)</button><br><br>
@@ -197,29 +128,28 @@ header{background:var(--panel);padding:6px 12px;display:flex;justify-content:spa
 </div></div>
 
 <div class="modal" id="bModal"><div class="mcard" style="width:420px">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 id="bTitle" style="color:var(--accent)">🏰 建築資訊</h3><button style="background:#334155;color:#fff" onclick="document.getElementById('bModal').style.display='none'">關閉</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 id="bTitle" style="color:var(--accent)">🏰 建築資訊</h3><button style="background:#3a2618;color:#fff" onclick="document.getElementById('bModal').style.display='none'">關閉</button></div>
   <div id="bDesc" style="font-size:12px;line-height:1.7;margin-bottom:12px"></div>
   <button id="bUpBtn" style="width:100%;background:var(--accent);color:#000;padding:8px">⬆️ 升級此建築</button>
 </div></div>
-
 <div class="modal" id="mModal"><div class="mcard" style="width:620px">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="color:#facc15">⚖️ 黃金交易中心 &amp; 寶箱倉庫 (持有黃金: <span id="goldVal">0</span> 兩)</h3><button style="background:#334155;color:#fff" onclick="document.getElementById('mModal').style.display='none'">關閉</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="color:#facc15">⚖️ 拍賣行 & 寶箱倉庫 (持有黃金: <span id="goldVal">0</span> 兩)</h3><button style="background:#3a2618;color:#fff" onclick="document.getElementById('mModal').style.display='none'">關閉</button></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div style="background:#0f172a;padding:8px;border-radius:8px;border:1px solid #334155"><strong style="color:#38bdf8">📦 倉庫寶箱</strong><div id="chestList" style="margin-top:6px;max-height:240px;overflow-y:auto;font-size:11px"></div></div>
-    <div style="background:#0f172a;padding:8px;border-radius:8px;border:1px solid #334155"><strong style="color:#facc15">🛒 交易市集</strong><div id="shopList" style="margin-top:6px;font-size:11px;line-height:1.8"></div></div>
+    <div style="background:#160f0b;padding:8px;border-radius:6px;border:1px solid var(--border)"><strong style="color:#38bdf8">📦 倉庫寶箱</strong><div id="chestList" style="margin-top:6px;max-height:240px;overflow-y:auto;font-size:11px"></div></div>
+    <div style="background:#160f0b;padding:8px;border-radius:6px;border:1px solid var(--border)"><strong style="color:#facc15">🛒 交易市集</strong><div id="shopList" style="margin-top:6px;font-size:11px;line-height:1.8"></div></div>
   </div>
 </div></div>
 
 <div class="modal" id="dModal"><div class="mcard" style="width:700px">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 id="dTitle" style="color:var(--accent)">⚔️ 出征點將台</h3><button style="background:#334155;color:#fff" onclick="document.getElementById('dModal').style.display='none'">取消</button></div>
-  <div id="scoutBanner" style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 id="dTitle" style="color:var(--accent)">⚔️ 出征點將台</h3><button style="background:#3a2618;color:#fff" onclick="document.getElementById('dModal').style.display='none'">取消</button></div>
+  <div id="scoutBanner" style="background:#160f0b;border:1px solid var(--border);border-radius:6px;padding:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px">
     <span id="scoutInfo">❓ 敵情未知</span><button id="scoutBtn" style="background:#0284c7;color:#fff;font-size:11px" onclick="dispatchScout()">🔭 派斥候偵查</button>
   </div>
   <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:10px">
-    <div style="background:#0f172a;padding:8px;border-radius:8px;border:1px solid #334155">
+    <div style="background:#160f0b;padding:8px;border-radius:6px;border:1px solid var(--border)">
       <label style="font-size:11px;color:var(--muted)">1. 選擇主帥：</label><select id="dGen" style="width:100%;margin:4px 0 8px" onchange="calcPreview()"></select>
       <div style="font-size:11px;color:var(--muted);margin-bottom:4px">2. 智能戰術配兵：</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;background:#1e293b;padding:5px 8px;border-radius:6px;margin-bottom:6px;font-size:11px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;background:#241913;padding:5px 8px;border-radius:5px;margin-bottom:6px;font-size:11px">
         <label style="cursor:pointer"><input type="radio" name="tacMode" value="annihilate" onchange="applyTactic('annihilate')"> 💥 全殲滅</label>
         <label style="cursor:pointer"><input type="radio" name="tacMode" value="blitz" onchange="applyTactic('blitz')"> ⚡ 快攻</label>
         <label style="cursor:pointer"><input type="radio" name="tacMode" value="optimal" onchange="applyTactic('optimal')"> ⚖️ 最優</label>
@@ -227,74 +157,98 @@ header{background:var(--panel);padding:6px 12px;display:flex;justify-content:spa
       </div>
       <div id="dTroopList" style="max-height:190px;overflow-y:auto;font-size:11px"></div>
     </div>
-    <div style="background:#0f172a;padding:8px;border-radius:8px;border:1px solid #334155;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="background:#160f0b;padding:8px;border-radius:6px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
       <div><strong style="color:#38bdf8;font-size:12px">📊 即時預估戰果與輔助 BUFF</strong><div id="dPreview" style="font-size:11px;line-height:1.65;margin-top:6px"></div></div>
       <button style="width:100%;background:var(--red);color:#fff;padding:9px;margin-top:8px" onclick="confirmDispatch()">🐎 鳴鼓出征！</button>
     </div>
   </div>
 </div></div>
 
+<!-- 框架B -->
+<!-- 5.6遊戲初始狀態與 29 兵種完整資料庫  下 -->
 <script>
 var view='in', sec=0, paused=false, selVid=null, tCat='全部', curTargetTile=null;
 var cam={x:0,y:0,z:1}, drag=false, dSt={x:0,y:0};
 var HERO_NAMES=new Array('關羽','張飛','諸葛亮','周瑜','呂布','孫尚香','貂蟬','馬超','黃忠','魏延','司馬懿','郭嘉','張遼','典韋','許褚','太史慈','甘寧','陸遜','姜維','龐統');
-var E_NAMES=Object.assign({},{fly:'飛龍空騎守軍 (弱弓兵)',heavy:'重甲玄鐵守軍 (弱法術)',cav:'草原鐵騎守軍 (弱步兵)',arch:'神射弓弩守軍 (弱騎兵)'});
+var E_NAMES={fly:'飛龍空騎守軍 (弱弓兵)',heavy:'重甲玄鐵守軍 (弱法術)',cav:'草原鐵騎守軍 (弱步兵)',arch:'神射弓弩守軍 (弱騎兵)'};
 
-var S=Object.assign({},{
-  yr:1, clv:1, kits:0, pop:30, morale:70, terr:145, regime:'原始無政府聚落',
-  food:300, wood:250, stone:200, gold:100,
-  cfg:Object.assign({},{sec:60, plg:15, prod:1, loot:1}),
-  troops:Object.assign({},{t0:10}), researched:Object.assign({},{t0:true}),
-  buildQ:null, resQ:null, chests:new Array(), reports:new Array(),
+var S={
+  yr:1, clv:1, kits:0, pop:30, morale:70, terr:185, regime:'原始無政府聚落', titleRank:'白身村長',
+  food:500, wood:500, stone:500, gold:150,
+  cfg:{sec:60, plg:15, prod:1, loot:1},
+  troops:{t0:10}, researched:{t0:true},
+  buildQ:null, resQ:null, chests:new Array(), reports:new Array(), subCities:new Array(),
   bag:new Array(
-    Object.assign({},{slot:'weapon',name:'青銅長戈',bonus:15}),
-    Object.assign({},{slot:'armor',name:'硬皮藤甲',bonus:12}),
-    Object.assign({},{slot:'mount',name:'健步黃驃馬',bonus:4})
+    {slot:'weapon',name:'青銅長戈',bonus:15,lv:1,ref:0},
+    {slot:'armor',name:'硬皮藤甲',bonus:12,lv:1,ref:0},
+    {slot:'mount',name:'健步黃驃馬',bonus:4,lv:1,ref:0}
   ),
   blds:new Array(
-    Object.assign({},{name:'基本城池官府',tp:'citadel',lv:1,x:0,y:0}),
-    Object.assign({},{name:'招兵處(兵營)',tp:'barracks',lv:1,x:-90,y:-45}),
-    Object.assign({},{name:'城內農田',tp:'farm',lv:1,x:-85,y:60}),
-    Object.assign({},{name:'民居聚落',tp:'house',lv:1,x:90,y:-40}),
-    Object.assign({},{name:'木石工坊',tp:'work',lv:1,x:85,y:55})
+    {name:'官府',cat:'核心資源',tp:'citadel',lv:1,x:0,y:0},
+    {name:'倉庫',cat:'核心資源',tp:'store',lv:1,x:-75,y:-70},
+    {name:'地窖',cat:'核心資源',tp:'cellar',lv:1,x:75,y:-70},
+    {name:'磨房',cat:'核心資源',tp:'mill',lv:1,x:-135,y:-45},
+    {name:'木料行',cat:'核心資源',tp:'lumber',lv:1,x:-135,y:15},
+    {name:'煉鐵爐',cat:'核心資源',tp:'smelt',lv:1,x:-135,y:75},
+    {name:'集市',cat:'核心資源',tp:'market',lv:1,x:-75,y:75},
+    {name:'兵營',cat:'軍事研發',tp:'barracks',lv:1,x:0,y:-75},
+    {name:'馬場',cat:'軍事研發',tp:'stable',lv:1,x:75,y:0},
+    {name:'工房',cat:'軍事研發',tp:'workshop',lv:1,x:135,y:-45},
+    {name:'點兵場',cat:'軍事研發',tp:'rally',lv:1,x:0,y:75},
+    {name:'講武堂',cat:'軍事研發',tp:'academy',lv:1,x:135,y:15},
+    {name:'鐵匠鋪',cat:'軍事研發',tp:'smith',lv:1,x:75,y:75},
+    {name:'石匠坊',cat:'軍事研發',tp:'mason',lv:1,x:135,y:75},
+    {name:'城牆',cat:'防禦輔助',tp:'wall',lv:1,x:0,y:125},
+    {name:'館驛',cat:'防禦輔助',tp:'post',lv:1,x:-75,y:0},
+    {name:'醫舍',cat:'防禦輔助',tp:'clinic',lv:1,x:-65,y:120},
+    {name:'寺院',cat:'防禦輔助',tp:'temple',lv:1,x:65,y:120}
+  ),
+  outFields:new Array(
+    {id:1,tp:'farm',lv:1,x:-150,y:-80},{id:2,tp:'farm',lv:1,x:-75,y:-80},{id:3,tp:'farm',lv:1,x:0,y:-80},{id:4,tp:'farm',lv:1,x:75,y:-80},{id:5,tp:'farm',lv:1,x:150,y:-80},
+    {id:6,tp:'wood',lv:1,x:-150,y:0},{id:7,tp:'wood',lv:1,x:-75,y:0},{id:8,tp:'wood',lv:1,x:75,y:0},{id:9,tp:'wood',lv:1,x:150,y:0},
+    {id:10,tp:'stone',lv:1,x:-150,y:80},{id:11,tp:'stone',lv:1,x:-75,y:80},{id:12,tp:'stone',lv:1,x:0,y:80},{id:13,tp:'stone',lv:1,x:75,y:80},{id:14,tp:'stone',lv:1,x:150,y:80}
   ),
   people:new Array(), tiles:new Array(), marches:new Array()
-});
+};
+
 
 var T=new Array(
-  Object.assign({},{id:'t0',cat:'基礎',from:null,n:'士兵(T0)',u:1,a:15,p:15,m:10,s:12,l:25,f:30,w:20,st:10,desc:'基礎新兵，所有高階兵種轉職起點'}),
-  Object.assign({},{id:'c1',cat:'騎兵系',from:'t0',n:'騎兵(T1)',u:2,a:45,p:30,m:20,s:18,l:65,f:80,w:60,st:30,desc:'高機動力輕騎，擅長突襲弓兵與搬運物資'}),
-  Object.assign({},{id:'c2a',cat:'騎兵系',from:'c1',n:'陸戰騎士(T2)',u:3,a:95,p:75,m:40,s:16,l:95,f:160,w:120,st:100,desc:'重裝地面騎士，物防優秀且負重極高'}),
-  Object.assign({},{id:'c3a',cat:'騎兵系',from:'c2a',n:'迅龍騎士(T3)',u:4,a:165,p:90,m:65,s:24,l:120,f:300,w:220,st:150,desc:'極速突擊地面龍騎，閃電快攻首選'}),
-  Object.assign({},{id:'c3b',cat:'騎兵系',from:'c2a',n:'獸騎士(T3)',u:4,a:190,p:105,m:50,s:18,l:140,f:340,w:250,st:180,desc:'駕馭巨獸衝鋒，地面物理破壞力極強'}),
-  Object.assign({},{id:'c3c',cat:'騎兵系',from:'c2a',n:'獸骨騎士(T3)',u:4,a:155,p:135,m:110,s:15,l:150,f:280,w:200,st:260,desc:'雙防均衡的亡靈骨騎，全能型搬運主力'}),
-  Object.assign({},{id:'c2b',cat:'騎兵系',from:'c1',n:'飛馬戰士(T2)',u:3,a:85,p:45,m:75,s:22,l:80,f:180,w:140,st:80,desc:'飛躍地形的空騎，魔抗高但畏懼弓兵'}),
-  Object.assign({},{id:'c3d',cat:'騎兵系',from:'c2b',n:'巨龍騎士(T3)',u:5,a:230,p:140,m:130,s:20,l:180,f:450,w:320,st:300,desc:'終極霸主空騎，全遊戲最高攻防與180負重'}),
-  Object.assign({},{id:'c3e',cat:'騎兵系',from:'c2b',n:'飛龍騎士(T3)',u:4,a:175,p:85,m:115,s:25,l:110,f:320,w:260,st:160,desc:'全遊戲最高移速(25)，奔襲搶資源神兵'}),
-  Object.assign({},{id:'c3f',cat:'騎兵系',from:'c2b',n:'妖龍騎士(T3)',u:4,a:185,p:80,m:150,s:21,l:115,f:330,w:210,st:280,desc:'附帶暗黑魔傷的魔龍騎士，專剋重甲防線'}),
-  Object.assign({},{id:'w1',cat:'戰士系',from:'t0',n:'戰士(T1)',u:1,a:30,p:30,m:20,s:12,l:40,f:50,w:40,st:30,desc:'步兵陣線核心，正面對決剋制地面騎兵'}),
-  Object.assign({},{id:'w2a',cat:'戰士系',from:'w1',n:'神劍戰士(T2)',u:1,a:68,p:45,m:40,s:13,l:55,f:110,w:80,st:90,desc:'高性價比輸出步兵，僅耗1點糧食維護'}),
-  Object.assign({},{id:'w3a',cat:'戰士系',from:'w2a',n:'巨斧戰士(T3)',u:2,a:135,p:70,m:45,s:12,l:85,f:210,w:180,st:150,desc:'狂暴重斧破陣手，專斬各類高階騎兵'}),
-  Object.assign({},{id:'w3b',cat:'戰士系',from:'w2a',n:'魔劍戰士(T3)',u:2,a:125,p:85,m:95,s:13,l:75,f:200,w:140,st:210,desc:'魔武雙修劍士，攻擊附帶穿透重甲魔傷'}),
-  Object.assign({},{id:'w3c',cat:'戰士系',from:'w2a',n:'邪劍戰士(T3)',u:2,a:150,p:55,m:60,s:14,l:70,f:230,w:160,st:190,desc:'極致高攻步兵，適合快速殲滅敵方主力'}),
-  Object.assign({},{id:'w2b',cat:'戰士系',from:'w1',n:'鋼甲戰士(T2)',u:1,a:35,p:85,m:45,s:10,l:65,f:90,w:70,st:130,desc:'前排物理鐵壁，大幅吸收敵軍物理傷害'}),
-  Object.assign({},{id:'w3d',cat:'戰士系',from:'w2b',n:'叢林戰士(T3)',u:2,a:95,p:115,m:85,s:14,l:90,f:180,w:210,st:120,desc:'山林游擊重步，雙防優秀且負重達90'}),
-  Object.assign({},{id:'w3e',cat:'戰士系',from:'w2b',n:'魔鎧戰士(T3)',u:2,a:75,p:155,m:145,s:9,l:100,f:190,w:120,st:280,desc:'全遊戲最強雙防肉盾，無損流派最佳前排'}),
-  Object.assign({},{id:'a1',cat:'弓兵系',from:'t0',n:'弓兵(T1)',u:1,a:35,p:18,m:22,s:12,l:30,f:45,w:65,st:20,desc:'遠程防空主力，射擊飛馬與飛龍傷害+50%'}),
-  Object.assign({},{id:'a2',cat:'弓兵系',from:'a1',n:'弩兵(T2)',u:1,a:72,p:35,m:35,s:11,l:40,f:95,w:130,st:60,desc:'重型連弩部隊，防空與點殺脆皮極具威力'}),
-  Object.assign({},{id:'a3',cat:'弓兵系',from:'a2',n:'魔弓兵(T3)',u:2,a:140,p:60,m:95,s:13,l:55,f:180,w:240,st:160,desc:'附魔穿雲神射手，天空飛龍騎兵的絕對天敵'}),
-  Object.assign({},{id:'m1',cat:'修女系',from:'t0',n:'修女(T1)',u:1,a:22,p:15,m:40,s:11,l:35,f:55,w:30,st:50,desc:'隨軍牧師，混編≥8%觸發全軍攻防祝福光環'}),
-  Object.assign({},{id:'m2a',cat:'修女系',from:'m1',n:'僧侶(T2)',u:1,a:50,p:40,m:70,s:12,l:45,f:100,w:70,st:110,desc:'武僧輔助，兼顧聖光光環與中程法術輸出'}),
-  Object.assign({},{id:'m3a',cat:'修女系',from:'m2a',n:'祈禱師(T3)',u:2,a:65,p:70,m:135,s:11,l:60,f:180,w:120,st:220,desc:'高階聖光輔師，混編≥20%額外提升全軍負重'}),
-  Object.assign({},{id:'m3b',cat:'修女系',from:'m2a',n:'魔導師(T3)',u:2,a:145,p:50,m:125,s:10,l:50,f:200,w:130,st:250,desc:'元素毀滅法師，無視物防融化敵方重甲陣線'}),
-  Object.assign({},{id:'m2b',cat:'修女系',from:'m1',n:'祭司(T2)',u:2,a:65,p:30,m:85,s:11,l:45,f:120,w:80,st:140,desc:'秘法祭司，提供光環並有效打擊重甲單位'}),
-  Object.assign({},{id:'m3c',cat:'修女系',from:'m2b',n:'魔祭司(T3)',u:2,a:130,p:60,m:140,s:11,l:55,f:210,w:140,st:260,desc:'高魔抗大祭司，穩定維持全軍無損祝福'}),
-  Object.assign({},{id:'m3d',cat:'修女系',from:'m2b',n:'咒術師(T3)',u:2,a:115,p:55,m:130,s:11,l:50,f:190,w:150,st:240,desc:'詛咒秘術師，削弱重甲守軍並提供光環加成'}),
-  Object.assign({},{id:'m2c',cat:'修女系',from:'m1',n:'魔術士(T2)',u:2,a:78,p:25,m:75,s:11,l:40,f:115,w:90,st:130,desc:'高爆發法術學徒，專克鋼甲與重騎守軍'}),
-  Object.assign({},{id:'m3e',cat:'修女系',from:'m2c',n:'邪法師(T3)',u:3,a:175,p:45,m:120,s:10,l:55,f:240,w:160,st:290,desc:'禁忌黑魔法師，擁有修女系最高單體法傷'}),
-  Object.assign({},{id:'m3f',cat:'修女系',from:'m2c',n:'魔法師(T3)',u:2,a:150,p:55,m:135,s:11,l:50,f:220,w:150,st:260,desc:'正統大魔導士，穩定高輸出與輔助光環兼備'}),
-  Object.assign({},{id:'m3g',cat:'修女系',from:'m2c',n:'巫師(T3)',u:2,a:135,p:65,m:145,s:12,l:65,f:210,w:170,st:250,desc:'荒野大巫師，移速與負重兼優的輔助法師'})
+  {id:'t0',cat:'基礎',from:null,n:'士兵(T0)',u:1,a:15,p:15,m:10,s:12,l:25,f:30,w:20,st:10,desc:'基礎新兵，所有高階兵種轉職起點'},
+  {id:'c1',cat:'騎兵系',from:'t0',n:'騎兵(T1)',u:2,a:45,p:30,m:20,s:18,l:65,f:80,w:60,st:30,desc:'高機動力輕騎，擅長突襲弓兵與搬運物資'},
+  {id:'c2a',cat:'騎兵系',from:'c1',n:'陸戰騎士(T2)',u:3,a:95,p:75,m:40,s:16,l:95,f:160,w:120,st:100,desc:'重裝地面騎士，物防優秀且負重極高'},
+  {id:'c3a',cat:'騎兵系',from:'c2a',n:'迅龍騎士(T3)',u:4,a:165,p:90,m:65,s:24,l:120,f:300,w:220,st:150,desc:'極速突擊地面龍騎，閃電快攻首選'},
+  {id:'c3b',cat:'騎兵系',from:'c2a',n:'獸騎士(T3)',u:4,a:190,p:105,m:50,s:18,l:140,f:340,w:250,st:180,desc:'駕馭巨獸衝鋒，地面物理破壞力極強'},
+  {id:'c3c',cat:'騎兵系',from:'c2a',n:'獸骨騎士(T3)',u:4,a:155,p:135,m:110,s:15,l:150,f:280,w:200,st:260,desc:'雙防均衡的亡靈骨騎，全能型搬運主力'},
+  {id:'c2b',cat:'騎兵系',from:'c1',n:'飛馬戰士(T2)',u:3,a:85,p:45,m:75,s:22,l:80,f:180,w:140,st:80,desc:'飛躍地形的空騎，魔抗高但畏懼弓兵'},
+  {id:'c3d',cat:'騎兵系',from:'c2b',n:'巨龍騎士(T3)',u:5,a:230,p:140,m:130,s:20,l:180,f:450,w:320,st:300,desc:'終極霸主空騎，全遊戲最高攻防與180負重'},
+  {id:'c3e',cat:'騎兵系',from:'c2b',n:'飛龍騎士(T3)',u:4,a:175,p:85,m:115,s:25,l:110,f:320,w:260,st:160,desc:'全遊戲最高移速(25)，奔襲搶資源神兵'},
+  {id:'c3f',cat:'騎兵系',from:'c2b',n:'妖龍騎士(T3)',u:4,a:185,p:80,m:150,s:21,l:115,f:330,w:210,st:280,desc:'附帶暗黑魔傷的魔龍騎士，專剋重甲防線'},
+  {id:'w1',cat:'戰士系',from:'t0',n:'戰士(T1)',u:1,a:30,p:30,m:20,s:12,l:40,f:50,w:40,st:30,desc:'步兵陣線核心，正面對決剋制地面騎兵'},
+  {id:'w2a',cat:'戰士系',from:'w1',n:'神劍戰士(T2)',u:1,a:68,p:45,m:40,s:13,l:55,f:110,w:80,st:90,desc:'高性價比輸出步兵，僅耗1點糧食維護'},
+  {id:'w3a',cat:'戰士系',from:'w2a',n:'巨斧戰士(T3)',u:2,a:135,p:70,m:45,s:12,l:85,f:210,w:180,st:150,desc:'狂暴重斧破陣手，專斬各類高階騎兵'},
+  {id:'w3b',cat:'戰士系',from:'w2a',n:'魔劍戰士(T3)',u:2,a:125,p:85,m:95,s:13,l:75,f:200,w:140,st:210,desc:'魔武雙修劍士，攻擊附帶穿透重甲魔傷'},
+  {id:'w3c',cat:'戰士系',from:'w2a',n:'邪劍戰士(T3)',u:2,a:150,p:55,m:60,s:14,l:70,f:230,w:160,st:190,desc:'極致高攻步兵，適合快速殲滅敵方主力'}
+,{id:'w2b',cat:'戰士系',from:'w1',n:'鋼甲戰士(T2)',u:1,a:35,p:85,m:45,s:10,l:65,f:90,w:70,st:130,desc:'前排物理鐵壁，大幅吸收敵軍物理傷害'},
+  {id:'w3d',cat:'戰士系',from:'w2b',n:'叢林戰士(T3)',u:2,a:95,p:115,m:85,s:14,l:90,f:180,w:210,st:120,desc:'山林游擊重步，雙防優秀且負重達90'},
+  {id:'w3e',cat:'戰士系',from:'w2b',n:'魔鎧戰士(T3)',u:2,a:75,p:155,m:145,s:9,l:100,f:190,w:120,st:280,desc:'全遊戲最強雙防肉盾，無損流派最佳前排'},
+  {id:'a1',cat:'弓兵系',from:'t0',n:'弓兵(T1)',u:1,a:35,p:18,m:22,s:12,l:30,f:45,w:65,st:20,desc:'遠程防空主力，射擊飛馬與飛龍傷害+50%'},
+  {id:'a2',cat:'弓兵系',from:'a1',n:'弩兵(T2)',u:1,a:72,p:35,m:35,s:11,l:40,f:95,w:130,st:60,desc:'重型連弩部隊，防空與點殺脆皮極具威力'},
+  {id:'a3',cat:'弓兵系',from:'a2',n:'魔弓兵(T3)',u:2,a:140,p:60,m:95,s:13,l:55,f:180,w:240,st:160,desc:'附魔穿雲神射手，天空飛龍騎兵的絕對天敵'},
+  {id:'m1',cat:'修女系',from:'t0',n:'修女(T1)',u:1,a:22,p:15,m:40,s:11,l:35,f:55,w:30,st:50,desc:'隨軍牧師，混編≥8%觸發全軍攻防祝福光環'},
+  {id:'m2a',cat:'修女系',from:'m1',n:'僧侶(T2)',u:1,a:50,p:40,m:70,s:12,l:45,f:100,w:70,st:110,desc:'武僧輔助，兼顧聖光光環與中程法術輸出'},
+  {id:'m3a',cat:'修女系',from:'m2a',n:'祈禱師(T3)',u:2,a:65,p:70,m:135,s:11,l:60,f:180,w:120,st:220,desc:'高階聖光輔師，混編≥20%額外提升全軍負重'},
+  {id:'m3b',cat:'修女系',from:'m2a',n:'魔導師(T3)',u:2,a:145,p:50,m:125,s:10,l:50,f:200,w:130,st:250,desc:'元素毀滅法師，無視物防融化敵方重甲陣線'},
+  {id:'m2b',cat:'修女系',from:'m1',n:'祭司(T2)',u:2,a:65,p:30,m:85,s:11,l:45,f:120,w:80,st:140,desc:'秘法祭司，提供光環並有效打擊重甲單位'},
+  {id:'m3c',cat:'修女系',from:'m2b',n:'魔祭司(T3)',u:2,a:130,p:60,m:140,s:11,l:55,f:210,w:140,st:260,desc:'高魔抗大祭司，穩定維持全軍無損祝福'},
+  {id:'m3d',cat:'修女系',from:'m2b',n:'咒術師(T3)',u:2,a:115,p:55,m:130,s:11,l:50,f:190,w:150,st:240,desc:'詛咒秘術師，削弱重甲守軍並提供光環加成'},
+  {id:'m2c',cat:'修女系',from:'m1',n:'魔術士(T2)',u:2,a:78,p:25,m:75,s:11,l:40,f:115,w:90,st:130,desc:'高爆發法術學徒，專克鋼甲與重騎守軍'},
+  {id:'m3e',cat:'修女系',from:'m2c',n:'邪法師(T3)',u:3,a:175,p:45,m:120,s:10,l:55,f:240,w:160,st:290,desc:'禁忌黑魔法師，擁有修女系最高單體法傷'},
+  {id:'m3f',cat:'修女系',from:'m2c',n:'魔法師(T3)',u:2,a:150,p:55,m:135,s:11,l:50,f:220,w:150,st:260,desc:'正統大魔導士，穩定高輸出與輔助光環兼備'},
+  {id:'m3g',cat:'修女系',from:'m2c',n:'巫師(T3)',u:2,a:135,p:65,m:145,s:12,l:65,f:210,w:170,st:250,desc:'荒野大巫師，移速與負重兼優的輔助法師'}
 );
+// <!-- 5.6遊戲初始狀態與 29 兵種完整資料庫  上 -->
+
+// 7登入、世界初始化與左側介面刷新邏輯 下
 function start(isGM){
   var v=document.getElementById('acc').value.trim();
   if(isGM && v.toUpperCase()!=='WOWLL'){document.getElementById('err').style.display='block';return;}
@@ -303,51 +257,119 @@ function start(isGM){
   if(isGM)document.getElementById('gmBtn').style.display='inline-block';
   var sv=localStorage.getItem('WOWLL_V22');
   if(sv){try{S=JSON.parse(sv);}catch(e){initWorld();}}else{initWorld();}
-  log('👋 歡迎進入《亂世社會演化錄 v2.2》！古風城建美術與29兵種圖鑑已全面升級。');ui();
+  syncClassicData(); expandMap99();
+  log('👋 歡迎進入《泡麵三國沙盒版 v2.3》！三大類18棟城內建築、城外14塊資源田與99×99戰略大地圖已就緒！');ui();
 }
+function syncClassicData(){
+  if(!S.titleRank)S.titleRank='白身村長'; if(!S.subCities)S.subCities=new Array();
+  var reqB=new Array(
+    {name:'官府',cat:'核心資源',tp:'citadel',x:0,y:0},{name:'倉庫',cat:'核心資源',tp:'store',x:-75,y:-70},{name:'地窖',cat:'核心資源',tp:'cellar',x:75,y:-70},
+    {name:'磨房',cat:'核心資源',tp:'mill',x:-135,y:-45},{name:'木料行',cat:'核心資源',tp:'lumber',x:-135,y:15},{name:'煉鐵爐',cat:'核心資源',tp:'smelt',x:-135,y:75},
+    {name:'集市',cat:'核心資源',tp:'market',x:-75,y:75},{name:'兵營',cat:'軍事研發',tp:'barracks',x:0,y:-75},{name:'馬場',cat:'軍事研發',tp:'stable',x:75,y:0},
+    {name:'工房',cat:'軍事研發',tp:'workshop',x:135,y:-45},{name:'點兵場',cat:'軍事研發',tp:'rally',x:0,y:75},{name:'講武堂',cat:'軍事研發',tp:'academy',x:135,y:15},
+    {name:'鐵匠鋪',cat:'軍事研發',tp:'smith',x:75,y:75},{name:'石匠坊',cat:'軍事研發',tp:'mason',x:135,y:75},{name:'城牆',cat:'防禦輔助',tp:'wall',x:0,y:125},
+    {name:'館驛',cat:'防禦輔助',tp:'post',x:-75,y:0},{name:'醫舍',cat:'防禦輔助',tp:'clinic',x:-65,y:120},{name:'寺院',cat:'防禦輔助',tp:'temple',x:65,y:120}
+  );
+  reqB.forEach(function(rb){var f=S.blds.find(function(b){return b.tp===rb.tp;});if(!f)S.blds.push({name:rb.name,cat:rb.cat,tp:rb.tp,lv:1,x:rb.x,y:rb.y});else{f.name=rb.name;f.cat=rb.cat;f.x=rb.x;f.y=rb.y;}});
+  if(!S.outFields||S.outFields.length<14){
+    S.outFields=new Array(
+      {id:1,tp:'farm',lv:1,x:-150,y:-80},{id:2,tp:'farm',lv:1,x:-75,y:-80},{id:3,tp:'farm',lv:1,x:0,y:-80},{id:4,tp:'farm',lv:1,x:75,y:-80},{id:5,tp:'farm',lv:1,x:150,y:-80},
+      {id:6,tp:'wood',lv:1,x:-150,y:0},{id:7,tp:'wood',lv:1,x:-75,y:0},{id:8,tp:'wood',lv:1,x:75,y:0},{id:9,tp:'wood',lv:1,x:150,y:0},
+      {id:10,tp:'stone',lv:1,x:-150,y:80},{id:11,tp:'stone',lv:1,x:-75,y:80},{id:12,tp:'stone',lv:1,x:0,y:80},{id:13,tp:'stone',lv:1,x:75,y:80},{id:14,tp:'stone',lv:1,x:150,y:80}
+    );
+  }
+}
+function expandMap99(){
+  if(!S.tiles)S.tiles=new Array();
+  if(S.tiles.length>=9800)return;
+  var exist={}, ePool=new Array('fly','heavy','cav','arch'), npcNames=new Array('劉備軍','曹操軍','孫權軍','袁紹軍','呂布軍','馬騰軍');
+  S.tiles.forEach(function(t){exist[t.x+','+t.y]=true;});
+  for(var x=-49;x<=49;x++)for(var y=-49;y<=49;y++){
+    if((x===0&&y===0)||exist[x+','+y])continue;
+    var dist=Math.max(Math.abs(x),Math.abs(y)), r=Math.random(), tp='plain', lv=1, name='無主平原';
+    if((Math.abs(x)===45&&Math.abs(y)===45)||(x===0&&Math.abs(y)===45)){tp='famous';lv=90;name=(y<0?'洛陽皇城':'長安名城');}
+    else if(Math.abs(x)%25===0&&Math.abs(y)%25===0){tp='state';lv=70;name='州首府('+x+','+y+')';}
+    else if(Math.abs(x)%14===0&&Math.abs(y)%14===0){tp='county';lv=50;name='郡城('+x+','+y+')';}
+    else if(Math.abs(x)%8===0&&Math.abs(y)%8===0){tp='town';lv=30;name='縣城('+x+','+y+')';}
+    else if(r<0.28){tp='bandit';lv=Math.min(90,Math.max(5,Math.round(dist*1.7+Math.random()*8)));name='Lv.'+lv+'山寨';}
+    else if(r<0.33){tp='npc';lv=Math.min(80,Math.max(10,Math.round(dist*1.5)));name=npcNames.at(Math.floor(Math.random()*6))+'城池';}
+    S.tiles.push({x:x,y:y,tp:tp,lv:lv,name:name,own:false,eTp:ePool.at(Math.floor(Math.random()*4)),scouted:false,cd:0});
+  }
+  save(true);
+}
+function bLv(tp){var b=S.blds.find(function(x){return x.tp===tp;});return b?b.lv:1;}
+function getResCap(){return 2000 + (bLv('store')-1)*3500;}
 function addPerson(name,job,trait,role,atk,def,spd){
-  var a=Math.random()*Math.PI*2, d=25+Math.random()*(S.terr*0.6);
-  var p={id:'p_'+Date.now()+Math.random().toString(36).slice(2,5),name:name,job:job,trait:trait,role:role,age:20+Math.floor(Math.random()*18),lv:1,atk:atk,def:def,spd:spd,eq:{weapon:null,armor:null,mount:null},x:Math.cos(a)*d,y:Math.sin(a)*d,vx:(Math.random()-0.5)*0.55,vy:(Math.random()-0.5)*0.55,sp:'',rel:[]};
+  var a=Math.random()*Math.PI*2, d=25+Math.random()*(S.terr*0.5);
+  var p={id:'p_'+Date.now()+Math.random().toString(36).slice(2,5),name:name,job:job,trait:trait,role:role,age:20+Math.floor(Math.random()*18),lv:1,atk:atk,def:def,spd:spd,eq:{weapon:null,armor:null,mount:null},x:Math.cos(a)*d,y:Math.sin(a)*d,vx:(Math.random()-0.5)*0.55,vy:(Math.random()-0.5)*0.55,sp:'',rel:new Array()};
   S.people.push(p);return p;
 }
 function linkP(a,b,t){if(!a||!b)return;a.rel.push({id:b.id,n:b.name,t:t});b.rel.push({id:a.id,n:a.name,t:t});}
 function initWorld(){
-  S.people=[];
+  S.people=new Array();
   var p1=addPerson('林長老','村中長老','威望極高，維持早期秩序','normal',12,15,10);
   var p2=addPerson('趙子龍','先鋒武將','忠勇雙全，擅長突襲山寨','general',35,28,15);
   var p3=addPerson('黃月英','軍師工匠','精通攻城器械與木牛流馬','general',25,22,12);
   var p4=addPerson('張阿土','農夫','重視糧食平均分配','normal',10,10,10);
   var p5=addPerson('蘇春花','採藥女','熟悉草藥治病','normal',8,12,11);
   linkP(p1,p2,'君臣師徒');linkP(p4,p5,'夫妻');linkP(p1,p4,'田界爭執');
-  S.tiles=[]; var ePool=['fly','heavy','cav','arch'];
-  for(var x=-3;x<=3;x++)for(var y=-3;y<=3;y++){
-    if(x===0&&y===0)continue;
-    var r=Math.random(),lv=r<.45?1:r<.73?2:r<.88?3:r<.96?4:5,tps=['food','wood','stone','bandit'];
-    S.tiles.push({x:x,y:y,tp:tps[Math.floor(Math.random()*4)],lv:lv,own:false,eTp:ePool[Math.floor(Math.random()*4)],scouted:false,cd:0});
-  }
+  S.tiles=new Array(); expandMap99();
 }
-function getSt(v){var w=v.eq.weapon?v.eq.weapon.bonus:0,a=v.eq.armor?v.eq.armor.bonus:0,m=v.eq.mount?v.eq.mount.bonus:0;return {atk:v.atk+(v.lv-1)*8+w,def:v.def+(v.lv-1)*6+a,spd:v.spd+m};}
-function log(t){var b=document.getElementById('log');b.innerHTML='<div style="margin-bottom:4px;border-bottom:1px dashed #1e293b;padding-bottom:2px">'+t+'</div>'+b.innerHTML;}
+function getSt(v){var w=v.eq.weapon?eqVal(v.eq.weapon):0,a=v.eq.armor?eqVal(v.eq.armor):0,m=v.eq.mount?eqVal(v.eq.mount):0;return {atk:v.atk+(v.lv-1)*8+w,def:v.def+(v.lv-1)*6+a,spd:v.spd+m};}
+function log(t){var b=document.getElementById('log');b.innerHTML='<div style="margin-bottom:4px;border-bottom:1px dashed #3a2618;padding-bottom:2px">'+t+'</div>'+b.innerHTML;}
 function ui(){
-  document.getElementById('yr').textContent='第 '+S.yr+' 年'; document.getElementById('regTag').textContent=S.regime; document.getElementById('cityTag').textContent='基本城池 Lv.'+S.clv;
+  var isIn=(view==='in'), isRes=(view==='res');
+  if(document.getElementById('resCard'))document.getElementById('resCard').style.display=(isIn||isRes)?'block':'none';
+  if(document.getElementById('bldCard'))document.getElementById('bldCard').style.display=isIn?'block':'none';
+  document.getElementById('yr').textContent='第 '+S.yr+' 年'; document.getElementById('regTag').textContent=(S.titleRank||'白身村長')+'｜'+S.regime; document.getElementById('cityTag').textContent='官府 Lv.'+S.clv;
   var tot=0,upkeep=0; for(var k in S.troops){tot+=S.troops[k];var db=T.find(function(x){return x.id===k;});if(db)upkeep+=S.troops[k]*db.u;}
-  document.getElementById('popTot').textContent=S.pop+' 人 / '+tot+' 兵'; document.getElementById('moraleVal').textContent=S.morale+' / '+S.terr+'步'; document.getElementById('kitInfo').textContent=S.kits+' 個';
-  var fLv=(S.blds.find(function(b){return b.tp==='farm';})||{lv:1}).lv, wLv=(S.blds.find(function(b){return b.tp==='work';})||{lv:1}).lv;
-  var fIn=Math.round((S.pop*1.5+(fLv-1)*25+S.tiles.filter(function(t){return t.own&&t.tp==='food';}).reduce(function(s,t){return s+t.lv*15;},0))*S.cfg.prod);
-  var wIn=Math.round((20+(wLv-1)*18+S.tiles.filter(function(t){return t.own&&t.tp==='wood';}).reduce(function(s,t){return s+t.lv*12;},0))*S.cfg.prod);
-  var sIn=Math.round((15+(wLv-1)*18+S.tiles.filter(function(t){return t.own&&t.tp==='stone';}).reduce(function(s,t){return s+t.lv*10;},0))*S.cfg.prod);
-  var fOut=Math.round(S.pop*1.0+upkeep);
-  document.getElementById('resBox').innerHTML='<div class="rrow"><span>🌾 糧食: <strong>'+S.food+'</strong></span><span><span class="plus">+'+fIn+'</span> / <span class="minus">-'+fOut+'</span></span></div><div class="rrow"><span>🪵 木頭: <strong>'+S.wood+'</strong></span><span><span class="plus">+'+wIn+'</span> / <span class="minus">-8</span></span></div><div class="rrow"><span>🪨 石頭: <strong>'+S.stone+'</strong></span><span><span class="plus">+'+sIn+'</span> / <span class="minus">-6</span></span></div>';
-  document.getElementById('bldList').innerHTML=S.blds.map(function(b,idx){return '• <a href="javascript:void(0)" style="color:#cbd5e1;text-decoration:underline" onclick="openBld('+idx+')">'+b.name+' (Lv.'+b.lv+')</a>';}).join('<br>');
+  document.getElementById('popTot').textContent=S.pop+' 人 / '+tot+' 兵'; document.getElementById('moraleVal').textContent=S.morale+' / 地窖護'+Math.min(80,bLv('cellar')*12)+'%'; document.getElementById('kitInfo').textContent=S.kits+' 個 (分城'+((S.subCities&&S.subCities.length)||0)+'座)';
+  var cap=getResCap(), fMult=1+(bLv('mill')-1)*0.15, wMult=1+(bLv('lumber')-1)*0.15, sMult=1+(bLv('smelt')-1)*0.15;
+  var fBase=S.outFields.filter(function(x){return x.tp==='farm';}).reduce(function(s,x){return s+x.lv*22;},0);
+  var wBase=S.outFields.filter(function(x){return x.tp==='wood';}).reduce(function(s,x){return s+x.lv*20;},0);
+  var sBase=S.outFields.filter(function(x){return x.tp==='stone';}).reduce(function(s,x){return s+x.lv*18;},0);
+  var fIn=Math.round((20+fBase)*fMult*S.cfg.prod), wIn=Math.round((15+wBase)*wMult*S.cfg.prod), sIn=Math.round((15+sBase)*sMult*S.cfg.prod), fOut=Math.round(S.pop*0.8+upkeep);
+  document.getElementById('resBox').innerHTML='<div class="rrow"><span>🌾 糧食: <strong>'+S.food+'</strong>/'+cap+'</span><span><span class="plus">+'+fIn+'</span> / <span class="minus">-'+fOut+'</span></span></div><div class="rrow"><span>🪵 木材: <strong>'+S.wood+'</strong>/'+cap+'</span><span><span class="plus">+'+wIn+'</span> / <span class="minus">-8</span></span></div><div class="rrow"><span>🪨 鐵礦: <strong>'+S.stone+'</strong>/'+cap+'</span><span><span class="plus">+'+sIn+'</span> / <span class="minus">-6</span></span></div>';
+  document.getElementById('bldList').innerHTML='<div style="max-height:115px;overflow-y:auto">'+S.blds.map(function(b,idx){return '• ['+(b.cat||'內政').slice(0,2)+'] <a href="javascript:void(0)" style="color:#fef3c7;text-decoration:underline" onclick="openBld('+idx+')">'+b.name+' Lv.'+b.lv+'</a>';}).join('<br>')+'</div>';
   renderMarchBox();
-  document.getElementById('rCnt').textContent=S.people.length;
-  document.getElementById('roster').innerHTML=S.people.map(function(v){return '<div class="vitem '+(selVid===v.id?'sel':'')+'" onclick="focusP(\''+v.id+'\')"><div><strong>'+(v.role==='general'?'⚔️':'👤')+' '+v.name+'</strong> <span style="color:var(--muted);font-size:11px">('+v.job+')</span></div><span style="color:var(--accent);font-size:11px">定位 ➔</span></div>';}).join('');
+  var list=isIn?S.people:S.people.filter(function(v){return v.role==='general';});
+  var rTitle=document.getElementById('rCnt').parentElement;
+  if(rTitle)rTitle.innerHTML=(isIn?'📜 村民與武將名錄 (':'⚔️ 統軍武將名錄 (')+'<span id="rCnt">'+list.length+'</span>)';
+  document.getElementById('roster').innerHTML=list.map(function(v){
+    var act=isIn?'focusP(\''+v.id+'\')':'selVid=\''+v.id+'\';showDetail(\''+v.id+'\');ui()';
+    return '<div class="vitem '+(selVid===v.id?'sel':'')+'" onclick="'+act+'"><div><strong>'+(v.role==='general'?'⚔️':'👤')+' '+v.name+'</strong> <span style="color:var(--muted);font-size:11px">(Lv.'+v.lv+' '+v.job+')</span></div><span style="color:var(--accent);font-size:11px">'+(isIn?'定位 ➔':'檢視 ➔')+'</span></div>';
+  }).join('');
   if(selVid)showDetail(selVid);
 }
+
+
+
+
+// 7登入、世界初始化與左側介面刷新邏輯 上
+
+// 8人物詳情、建築升級與招募武將邏輯 下
 function jumpTile(gx,gy){swView('out');cam.x=-gx*66*cam.z;cam.y=-gy*66*cam.z;}
+function askJump(){
+  var inp=prompt('請輸入要跳轉的世界座標（範圍 -49 到 49，例如 0,-45 洛陽皇城、0,45 長安名城）：','0,-45');
+  if(!inp)return;var p=inp.split(',');
+  var gx=Math.max(-49,Math.min(49,Math.round(Number(p.at(0))||0)));
+  var gy=Math.max(-49,Math.min(49,Math.round(Number(p.at(1))||0)));
+  jumpTile(gx,gy);log('📍 鏡頭已飛躍至世界座標 <strong>('+gx+', '+gy+')</strong>！');
+}
+var REF_NAMES=new Array('凡品','精煉鐵','精煉銅','精煉銀','精煉金','精煉白金','精煉神話');
+var REF_COLS=new Array('#e2e8f0','#94a3b8','#d97706','#38bdf8','#facc15','#c084fc','#f97316');
+var REF_ICONS={weapon:new Array('🗡️','⚒️','🔱','⚔️','👑','💎','🔥'),armor:new Array('🛡️','🦺','🔰','💠','⚜️','⚛️','🌟'),mount:new Array('🐎','🐴','🦓','🦄','🦁','🐉','🐲')};
+function eqVal(eq){if(!eq)return 0;var lv=eq.lv||1,rf=eq.ref||0;return Math.round((eq.bonus+(lv-1)*2)*(1+rf*0.5));}
+function eqBadge(eq){
+  if(!eq)return '<span style="color:#64748b">無</span>';
+  var lv=eq.lv||1,rf=eq.ref||0,ic=(REF_ICONS[eq.slot]||REF_ICONS.weapon).at(rf)||'🗡️';
+  var col=REF_COLS.at(rf)||'#e2e8f0',rTag=rf>0?('['+REF_NAMES.at(rf)+']'):'';
+  return '<span style="color:'+col+';font-weight:bold">'+ic+rTag+eq.name+' Lv.'+lv+'(+'+eqVal(eq)+')</span>';
+}
 function renderMarchBox(){
   var tot=0;for(var k in S.troops)tot+=S.troops[k];
-  if(document.getElementById('mCnt'))document.getElementById('mCnt').textContent=S.marches.length;
+  var maxM=Math.min(5,1+Math.floor(bLv('rally')/2));
+  if(document.getElementById('mCnt'))document.getElementById('mCnt').parentElement.innerHTML='🐎 軍情部隊 (<span id="mCnt">'+S.marches.length+'</span>/'+maxM+')';
   if(document.getElementById('repBtnCnt'))document.getElementById('repBtnCnt').textContent=(S.reports&&S.reports.length)?S.reports.length:0;
   var mHtml=S.marches.map(function(m){
     var stText=(m.dir==='go')?('<span style="color:#facc15">'+(m.isScout?'🔭 偵查':'⚔️ 進攻')+'</span> <a href="javascript:void(0)" style="color:#38bdf8;text-decoration:underline" onclick="jumpTile('+m.tx+','+m.ty+')">('+m.tx+','+m.ty+')</a>'):('<span style="color:#10b981">🔄 回程['+(m.resultTag||'凱旋')+']</span>');
@@ -359,38 +381,96 @@ function focusP(id){selVid=id;var v=S.people.find(function(x){return x.id===id;}
 function showDetail(id){
   var v=S.people.find(function(x){return x.id===id;});if(!v)return;
   document.getElementById('vCard').style.display='block';var st=getSt(v);
-  var bh=S.bag.map(function(eq,i){return '<button style="background:#334155;color:#fff;font-size:10px;margin:2px" onclick="eqItem(\''+v.id+'\','+i+')">裝 '+eq.name+'(+'+eq.bonus+')</button>';}).join('');
+  var bh=S.bag.map(function(eq,i){return '<button style="background:#241913;border:1px solid #5c3d28;font-size:10px;margin:2px;padding:3px 6px" onclick="eqItem(\''+v.id+'\','+i+')">裝 '+eqBadge(eq)+'</button>';}).join('');
   var rh=v.rel.length?v.rel.map(function(r){return '• 與 <strong style="color:var(--blue);cursor:pointer" onclick="focusP(\''+r.id+'\')">'+r.n+'</strong>：'+r.t;}).join('<br>'):'暫無特殊關係';
-  document.getElementById('vDetail').innerHTML='<strong>'+v.name+'</strong> (Lv.'+v.lv+' '+v.job+' / '+v.age+'歲)<br>攻:<strong>'+st.atk+'</strong> 防:<strong>'+st.def+'</strong> 速:<strong>'+st.spd+'</strong> ｜ 座標('+Math.round(v.x)+','+Math.round(v.y)+')<br>武:'+(v.eq.weapon?v.eq.weapon.name:'無')+' 防:'+(v.eq.armor?v.eq.armor.name:'無')+' 騎:'+(v.eq.mount?v.eq.mount.name:'無')+'<br>'+bh+'<div style="margin-top:4px;border-top:1px dashed #334155;padding-top:4px"><strong>🔗 關係網：</strong><br>'+rh+'</div>';
+  document.getElementById('vDetail').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><strong>'+v.name+'</strong> (Lv.'+v.lv+' '+v.job+')<button style="background:var(--accent);color:#000;font-size:10px;padding:2px 6px" onclick="autoEquip(\''+v.id+'\')">⚡ 一鍵裝備</button></div>'+
+    '攻:<strong>'+st.atk+'</strong> 防:<strong>'+st.def+'</strong> 速:<strong>'+st.spd+'</strong><br>'+
+    '武器：'+eqBadge(v.eq.weapon)+'<br>防具：'+eqBadge(v.eq.armor)+'<br>坐騎：'+eqBadge(v.eq.mount)+'<br>'+
+    '<div style="margin-top:4px;max-height:95px;overflow-y:auto">'+(bh||'<span style="color:#d6b88d">背包無閒置裝備</span>')+'</div>'+
+    '<div style="margin-top:4px;border-top:1px dashed #5c3d28;padding-top:4px"><strong>🔗 關係網：</strong><br>'+rh+'</div>';
 }
-function eqItem(vid,i){var v=S.people.find(function(x){return x.id===vid;}),it=S.bag[i];if(!v||!it)return;if(v.eq[it.slot])S.bag.push(v.eq[it.slot]);v.eq[it.slot]=it;S.bag.splice(i,1);log('🛡️ <strong>'+v.name+'</strong> 裝備了 <strong>【'+it.name+'】</strong>！');ui();}
+function eqItem(vid,i){var v=S.people.find(function(x){return x.id===vid;}),it=S.bag.at(i);if(!v||!it)return;if(v.eq[it.slot])S.bag.push(v.eq[it.slot]);v.eq[it.slot]=it;S.bag.splice(i,1);log('🛡️ <strong>'+v.name+'</strong> 裝備了 '+eqBadge(it)+'！');save(true);ui();}
+function autoEquip(vid){
+  var v=S.people.find(function(x){return x.id===vid;});if(!v)return;var changed=false;
+  new Array('weapon','armor','mount').forEach(function(sl){
+    var bestIdx=-1, bestVal=v.eq[sl]?eqVal(v.eq[sl]):0;
+    S.bag.forEach(function(it,idx){if(it.slot===sl && eqVal(it)>bestVal){bestVal=eqVal(it);bestIdx=idx;}});
+    if(bestIdx>-1){var pick=S.bag.at(bestIdx);S.bag.splice(bestIdx,1);if(v.eq[sl])S.bag.push(v.eq[sl]);v.eq[sl]=pick;changed=true;}
+  });
+  if(changed){log('⚡ <strong>'+v.name+'</strong> 已一鍵換上背包中最強神兵坐騎！');save(true);ui();}
+  else alert('目前身上已經是背包裡最強的裝備了！');
+}
 function openBld(idx){
-  var b=S.blds[idx];if(!b)return;var reqLv=b.lv+1,wCost=b.lv*120,sCost=b.lv*100;
-  var info={citadel:'【核心主城】決定所有建築等級上限（上限 Lv.5，滿級領取開拓錦囊）。',barracks:'【招兵處】Lv.1 徵 T0/T1 ｜ Lv.2 解鎖 T2 ｜ Lv.3 解鎖 T3 終極兵種！',farm:'【城內農田】每升 1 級，每年城內保底糧食產量額外 +25。',house:'【民居聚落】每升 1 級，人口自然增長加速，民心上限提高。',work:'【木石工坊】每升 1 級，每年城內保底木頭與石頭產量各 +18。'};
-  document.getElementById('bTitle').textContent='🏰 '+b.name+' (Lv.'+b.lv+')';
-  document.getElementById('bDesc').innerHTML='<p style="color:#cbd5e1;margin-bottom:8px">'+(info[b.tp]||'城內功能建築。')+'</p>下一級 (Lv.'+reqLv+') 消耗：<strong>🪵 木頭 '+wCost+'</strong> ｜ <strong>🪨 石頭 '+sCost+'</strong><br>'+(b.tp!=='citadel'?'前置條件：官府需達 <strong>Lv.'+reqLv+'</strong>':'');
+  var b=S.blds.at(idx);if(!b)return;var reqLv=b.lv+1,wCost=b.lv*120,sCost=b.lv*100;
+  var info={
+    citadel:'【核心資源・官府】決定所有建築等級上限（最高 Lv.10），影響稅收與民心調整。',
+    store:'【核心資源・倉庫】提升糧食、木材、鐵礦儲存上限（目前上限 '+getResCap()+'）。',
+    cellar:'【核心資源・地窖】城池遭掠奪時保護資源不被搶走（目前保護 '+Math.min(80,b.lv*12)+'%）。',
+    mill:'【核心資源・磨房】提升糧食總產量 +'+((b.lv-1)*15)+'%（可依城池定位升級或改建）。',
+    lumber:'【核心資源・木料行】提升木材總產量 +'+((b.lv-1)*15)+'%。',
+    smelt:'【核心資源・煉鐵爐】提升鐵礦總產量 +'+((b.lv-1)*15)+'%。',
+    market:'【核心資源・集市】拍賣行與資源調度中心。<br><button style="background:#eab308;color:#000;margin-top:4px" onclick="document.getElementById(\'bModal\').style.display=\'none\';openMarket()">⚖️ 進入集市拍賣行</button>',
+    barracks:'【軍事研發・兵營】招募訓練步兵系與弓兵系。Lv.2 解鎖 T2，Lv.3 解鎖 T3！',
+    stable:'【軍事研發・馬場】招募訓練所有騎兵與飛龍空騎系兵種！',
+    workshop:'【軍事研發・工房】研發製造攻城器械與重裝神兵。',
+    rally:'【軍事研發・點兵場】決定同時出征隊伍數（目前 '+Math.min(5,1+Math.floor(b.lv/2))+' 隊）與主帥帶兵規模（+'+(b.lv*15)+'人）！',
+    academy:'【軍事研發・講武堂】招募在野名將與修練武將經驗。<br><button style="background:#a855f7;color:#fff;margin-top:4px" onclick="document.getElementById(\'bModal\').style.display=\'none\';addGen()">🎖️ 拔擢在野名將</button>',
+    smith:'【軍事研發・鐵匠鋪】提升武器攻擊力科技（全軍攻擊 +'+(b.lv*4)+'%），並可鍛造精煉神兵！<br><button style="background:#f97316;color:#fff;margin-top:4px" onclick="document.getElementById(\'bModal\').style.display=\'none\';openForge()">⚒️ 進入鐵匠鋪鍛造</button>',
+    mason:'【軍事研發・石匠坊】研發防具防禦力（全軍防禦 +'+(b.lv*4)+'%）與城防耐久技術。',
+    wall:'【防禦輔助・城牆】提供城池基礎防禦力加成（城防 +'+(b.lv*150)+'）與箭塔陷阱。',
+    post:'【防禦輔助・館驛】處理聯盟外交事務，容納盟友援軍駐守協防。',
+    clinic:'【防禦輔助・醫舍】戰後自動治療並恢復部分戰場傷兵（目前傷兵救回率 '+Math.min(60,b.lv*10)+'%）！',
+    temple:'【防禦輔助・寺院】進行祭祀祈福，提升城池民心與全軍祝福。<br><button style="background:#10b981;color:#000;margin-top:4px" onclick="prayTemple()">🙏 消耗100糧食祈福(+5民心)</button>'
+  };
+  document.getElementById('bTitle').textContent='🏰 ['+b.cat+'] '+b.name+' (Lv.'+b.lv+')';
+  document.getElementById('bDesc').innerHTML='<div style="color:#fef3c7;margin-bottom:8px">'+(info[b.tp]||'城內建築。')+'</div>下一級 (Lv.'+reqLv+') 消耗：<strong>🪵 木材 '+wCost+'</strong> ｜ <strong>🪨 鐵礦 '+sCost+'</strong><br>'+(b.tp!=='citadel'?'前置條件：官府需達 <strong>Lv.'+reqLv+'</strong>':'');
   var btn=document.getElementById('bUpBtn');
-  if(b.lv>=5){btn.textContent='已達最高等級 Lv.5';btn.disabled=true;btn.style.background='#334155';}
+  if(b.lv>=10){btn.textContent='已達最高等級 Lv.10';btn.disabled=true;btn.style.background='#3a2618';}
   else{btn.textContent='⬆️ 立即升級至 Lv.'+reqLv;btn.disabled=false;btn.style.background='var(--accent)';btn.onclick=function(){upgradeBld(idx);};}
   document.getElementById('bModal').style.display='flex';
 }
+function prayTemple(){if(S.food<100)return alert('需要100糧食作為祭品！');S.food-=100;S.morale=Math.min(100,S.morale+5);log('🙏 在【寺院】舉行盛大祈福大典，民心提升 +5（目前 '+S.morale+'）！');save(true);ui();}
+function openField(idx){
+  var f=S.outFields.at(idx);if(!f)return;
+  var fNames={farm:'🌾 農田 (產糧食)',wood:'🌲 林場 (產木材)',stone:'⛰️ 鐵礦 (產鐵礦)'};
+  var wCost=f.lv*80, sCost=f.lv*60;
+  document.getElementById('bTitle').textContent='🌾 城外資源開發區 第 '+f.id+' 號地：'+fNames[f.tp]+' Lv.'+f.lv;
+  document.getElementById('bDesc').innerHTML='<p style="color:#fef3c7;margin-bottom:8px">升級至 Lv.'+(f.lv+1)+' 消耗：<strong>🪵 木材 '+wCost+'</strong> ｜ <strong>🪨 鐵礦 '+sCost+'</strong></p>'+
+    '<div style="background:#120d0a;padding:8px;border-radius:6px;border:1px solid #5c3d28"><strong>🔄 依城池定位改建此資源田（等級重置為 Lv.1）：</strong><br><div style="display:flex;gap:6px;margin-top:6px">'+
+    '<button style="flex:1;background:#15803d;color:#fff;font-size:11px" onclick="convField('+idx+',\'farm\')">改建為農田</button>'+
+    '<button style="flex:1;background:#b45309;color:#fff;font-size:11px" onclick="convField('+idx+',\'wood\')">改建為林場</button>'+
+    '<button style="flex:1;background:#475569;color:#fff;font-size:11px" onclick="convField('+idx+',\'stone\')">改建為鐵礦</button></div></div>';
+  var btn=document.getElementById('bUpBtn');
+  if(f.lv>=10){btn.textContent='已達最高等級 Lv.10';btn.disabled=true;btn.style.background='#3a2618';}
+  else{btn.textContent='⬆️ 升級此資源田至 Lv.'+(f.lv+1);btn.disabled=false;btn.style.background='var(--accent)';btn.onclick=function(){upField(idx);};}
+  document.getElementById('bModal').style.display='flex';
+}
+function upField(idx){var f=S.outFields.at(idx);if(!f||f.lv>=10)return;var w=f.lv*80,s=f.lv*60;if(S.wood<w||S.stone<s)return alert('資源不足！需要 🪵'+w+' 🪨'+s);S.wood-=w;S.stone-=s;f.lv++;document.getElementById('bModal').style.display='none';log('🌾 城外第 '+f.id+' 號資源田升級至 <strong>Lv.'+f.lv+'</strong>！');save(true);ui();}
+function convField(idx,tp){var f=S.outFields.at(idx);if(!f||f.tp===tp)return;if(S.wood<50)return alert('改建需要 🪵 50 木材！');S.wood-=50;f.tp=tp;f.lv=1;document.getElementById('bModal').style.display='none';log('🔄 城外第 '+f.id+' 號地已改建完成！');save(true);ui();}
 function upgradeBld(idx){
-  var b=S.blds[idx];if(!b||b.lv>=5)return;if(S.buildQ)return alert('正在施工：【'+S.buildQ.name+'】剩餘 '+Math.ceil(S.buildQ.rem)+' 秒。');
-  var wCost=b.lv*120,sCost=b.lv*100;if(b.tp!=='citadel'&&b.lv>=S.clv)return alert('請先將【基本城池官府】升級至 Lv.'+(b.lv+1)+'。');
+  var b=S.blds.at(idx);if(!b||b.lv>=10)return;if(S.buildQ)return alert('正在施工：【'+S.buildQ.name+'】剩餘 '+Math.ceil(S.buildQ.rem)+' 秒。');
+  var wCost=b.lv*120,sCost=b.lv*100;if(b.tp!=='citadel'&&b.lv>=S.clv)return alert('請先將【官府】升級至 Lv.'+(b.lv+1)+'。');
   if(S.wood<wCost||S.stone<sCost)return alert('資源不足！需要 🪵'+wCost+' 🪨'+sCost);
-  S.wood-=wCost;S.stone-=sCost;var secNeed=b.lv*15;S.buildQ={idx:idx,name:b.name+' ➔ Lv.'+(b.lv+1),tot:secNeed,rem:secNeed};
+  S.wood-=wCost;S.stone-=sCost;var secNeed=Math.min(60,b.lv*12);S.buildQ={idx:idx,name:b.name+' ➔ Lv.'+(b.lv+1),tot:secNeed,rem:secNeed};
   document.getElementById('bModal').style.display='none';log('🔨 【'+b.name+'】開始施工，預計 '+secNeed+' 秒後完工！');save(true);ui();
 }
 function useKit(){if(S.kits<1||S.pop<205)return alert('需要1個開拓錦囊，且平民達205人！');S.kits--;S.pop-=200;log('🚩 武將率領 200 名人民使用開拓錦囊，在城外建立全新分城！');ui();}
 function addGen(){
   var used=S.people.map(function(p){return p.name;}),pool=HERO_NAMES.filter(function(n){return used.indexOf(n)===-1;});
-  var pickName=pool.length?pool[Math.floor(Math.random()*pool.length)]:('名將'+S.yr+'號'),c=S.people.find(function(v){return v.role!=='general';});
+  var pickName=pool.length?pool.at(Math.floor(Math.random()*pool.length)):('名將'+S.yr+'號'),c=S.people.find(function(v){return v.role!=='general';});
   if(c){c.name=pickName;c.role='general';c.job='鎮軍武將';c.atk+=24;c.def+=20;c.spd+=4;log('🎖️ 拔擢名將 <strong>'+pickName+'</strong> 統率三軍！');}
   else{addPerson(pickName,'鎮軍武將','亂世名將','general',32,26,14);log('🎖️ 招募三國名將 <strong>'+pickName+'</strong> 入陣！');}ui();
 }
+
+
+
+
+// 8人物詳情、建築升級與招募武將邏輯 上
+
+// 929 兵種研發訓練與出征點將台邏輯 下
 function openTroops(){
   if(!S.researched)S.researched={t0:true};
-  var cats=['全部','基礎','騎兵系','戰士系','弓兵系','修女系'];
+  var cats=new Array('全部','基礎','騎兵系','戰士系','弓兵系','修女系');
   document.getElementById('tTabs').innerHTML=cats.map(function(c){return '<button style="background:'+(tCat===c?'var(--accent)':'#0f172a')+';color:'+(tCat===c?'#000':'#fff')+';font-size:11px" onclick="tCat=\''+c+'\';openTroops()">'+c+'</button>';}).join('');
   var list=tCat==='全部'?T:T.filter(function(x){return x.cat===tCat;});
   document.getElementById('tList').innerHTML=list.map(function(t){
@@ -416,7 +496,7 @@ function tr(id){
   S.food-=t.f;S.wood-=t.w;S.stone-=t.st;S.troops[id]=(S.troops[id]||0)+1;log('⚔️ 訓練 <strong>'+t.n+'</strong> 成功！');openTroops();ui();
 }
 function openDispatch(t){
-  curTargetTile=t;if(!t.eTp){var ep=['fly','heavy','cav','arch'];t.eTp=ep[Math.floor(Math.random()*4)];}
+  curTargetTile=t;if(!t.eTp){var ep=new Array('fly','heavy','cav','arch');t.eTp=ep.at(Math.floor(Math.random()*4));}
   document.getElementById('dTitle').textContent='⚔️ 出征點將台 ➔ 目標 ('+t.x+', '+t.y+') Lv.'+t.lv;
   var sInfo=document.getElementById('scoutInfo'),sBtn=document.getElementById('scoutBtn'),lblLoss=document.getElementById('lblLossless');
   if(t.scouted){sInfo.innerHTML='✅ <strong>敵情已探明：</strong>Lv.'+t.lv+' <span style="color:#facc15">'+E_NAMES[t.eTp]+'</span> (防線:'+(t.lv*38*3+t.lv*50)+')';sBtn.textContent='🔭 重新偵查';lblLoss.style.color='#10b981';}
@@ -428,6 +508,10 @@ function openDispatch(t){
   document.getElementById('dTroopList').innerHTML=html||'<p style="color:#ef4444">城內無可用士兵！</p>';
   calcPreview();document.getElementById('dModal').style.display='flex';
 }
+
+// 929 兵種研發訓練與出征點將台邏輯 上
+
+// 10偵查、四大戰術配兵、即時試算與交易中心邏輯 下
 function dispatchScout(){
   if(!curTargetTile||S.marches.length>=5)return alert('行軍佇列已滿！');
   var dist=Math.abs(curTargetTile.x)+Math.abs(curTargetTile.y),tm=Math.max(2,dist*3);
@@ -437,7 +521,7 @@ function dispatchScout(){
 function applyTactic(mode){
   if(!curTargetTile)return;
   if(mode==='lossless'&&!curTargetTile.scouted){document.querySelectorAll('input[name="tacMode"]').forEach(function(r){r.checked=false;});return alert('⚠️ 請先派斥候偵查探明敵情！');}
-  var gen=S.people.find(function(p){return p.id===document.getElementById('dGen').value;})||S.people[0],cap=30+gen.lv*25;
+  var gen=S.people.find(function(p){return p.id===document.getElementById('dGen').value;})||S.people.at(0),cap=30+gen.lv*25;
   T.forEach(function(tr){var el=document.getElementById('inp_'+tr.id);if(el)el.value=0;});
   var list=T.filter(function(tr){return (S.troops[tr.id]||0)>0;});
   if(mode==='annihilate'){list.sort(function(a,b){return b.a-a.a;});var rem=cap;list.forEach(function(tr){var take=Math.min(S.troops[tr.id],rem);document.getElementById('inp_'+tr.id).value=take;rem-=take;});}
@@ -447,7 +531,7 @@ function applyTactic(mode){
   calcPreview();
 }
 function calcPreview(){
-  var gen=S.people.find(function(p){return p.id===document.getElementById('dGen').value;})||S.people[0],cap=30+gen.lv*25,gst=getSt(gen),totCnt=0,totAtk=gst.atk*2.5,totLoad=0,minSpd=gst.spd,supCnt=0,cavCnt=0;
+  var gen=S.people.find(function(p){return p.id===document.getElementById('dGen').value;})||S.people.at(0),cap=30+gen.lv*25,gst=getSt(gen),totCnt=0,totAtk=gst.atk*2.5,totLoad=0,minSpd=gst.spd,supCnt=0,cavCnt=0;
   T.forEach(function(tr){var el=document.getElementById('inp_'+tr.id);if(!el)return;var c=Math.max(0,Math.min(S.troops[tr.id]||0,Number(el.value)||0));el.value=c;if(c<=0)return;totCnt+=c;totAtk+=c*tr.a;totLoad+=c*tr.l;if(tr.s<minSpd)minSpd=tr.s;if(tr.cat==='修女系')supCnt+=c;if(tr.cat==='騎兵系')cavCnt+=c;});
   var supR=totCnt>0?(supCnt/totCnt):0,cavR=totCnt>0?(cavCnt/totCnt):0,bAtk=supR>=0.15?1.2:(supR>=0.08?1.1:1.0),bDef=supR>=0.15?25:(supR>=0.08?12:0),bSpd=cavR>=0.4?1.25:1.0,bLoad=supR>=0.2?1.2:1.0;
   var fAtk=Math.round(totAtk*bAtk),fLoad=Math.round(totLoad*bLoad),dist=curTargetTile?(Math.abs(curTargetTile.x)+Math.abs(curTargetTile.y)):1,totSec=dist*Math.max(2,Math.round(10*(12/Math.max(8,minSpd*bSpd))));
@@ -463,15 +547,79 @@ function confirmDispatch(){
   S.marches.push({gn:pv.gen.name,tx:curTargetTile.x,ty:curTargetTile.y,tot:pv.totSec,rem:pv.totSec,tile:curTargetTile,dir:'go',squad:sq,buffAtk:pv.buffAtk,buffDef:pv.buffDef,maxLoad:pv.finalLoad,resultTag:'',loot:null});
   document.getElementById('dModal').style.display='none';log('🐎 <strong>'+pv.gen.name+'</strong> 統率 '+pv.totCnt+' 名大軍出發前往 ('+curTargetTile.x+','+curTargetTile.y+')！');ui();
 }
+function openForge(){
+  if(!S.elems)S.elems={weapon:10,armor:10,mount:10};
+  var modal=document.getElementById('fModal');
+  if(!modal){modal=document.createElement('div');modal.id='fModal';modal.className='modal';modal.innerHTML='<div class="mcard" style="width:660px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="color:#f97316">⚒️ 神兵鍛造屋 (分解元素 ➔ 強化100等 ➔ 雙件融合精煉)</h3><button style="background:#334155;color:#fff" onclick="document.getElementById(\'fModal\').style.display=\'none\'">關閉</button></div><div id="elemBar" style="background:#0f172a;padding:8px;border-radius:8px;border:1px solid #334155;margin-bottom:8px;font-size:12px"></div><div id="forgeList" style="max-height:360px;overflow-y:auto;font-size:11px"></div></div>';document.body.appendChild(modal);}
+  document.getElementById('elemBar').innerHTML='🧪 持有鍛造元素：🔥武器元素 <strong>'+S.elems.weapon+'</strong> ｜ 💠防具元素 <strong>'+S.elems.armor+'</strong> ｜ 🌪️坐騎元素 <strong>'+S.elems.mount+'</strong><br><span style="color:#94a3b8;font-size:11px">精煉階級：凡品(100等) ➔ 精煉鐵 ➔ 精煉銅 ➔ 精煉銀 ➔ 精煉金 ➔ 精煉白金 ➔ 精煉神話</span>';
+  document.getElementById('forgeList').innerHTML=S.bag.length?S.bag.map(function(eq,i){
+    var lv=eq.lv||1,rf=eq.ref||0,cost=Math.max(1,Math.ceil(lv/10));
+    var canFuse=(lv>=100 && rf<6 && S.bag.some(function(o,oi){return oi!==i && o.slot===eq.slot && (o.lv||1)>=100 && (o.ref||0)===rf;}));
+    var upBtn=lv<100?('<button style="background:#0284c7;color:#fff;font-size:10px" onclick="upEquip('+i+',1)">⬆️ +1等(耗'+cost+'元素)</button> <button style="background:#2563eb;color:#fff;font-size:10px" onclick="upEquip('+i+',10)">⚡ +10等</button>'):(canFuse?'<button style="background:#f97316;color:#fff;font-size:10px" onclick="fuseEquip('+i+')">🔥 融合精煉至【'+REF_NAMES.at(rf+1)+'】</button>':'<span style="color:#facc15">★ 已達100等滿級(需另1件同部位同階滿等融合)</span>');
+    return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding:6px 0;gap:6px;flex-wrap:wrap"><div>'+eqBadge(eq)+'</div><div>'+upBtn+' <button style="background:#7f1d1d;color:#fff;font-size:10px" onclick="meltEquip('+i+')">♻️ 分解</button> <button style="background:#eab308;color:#000;font-size:10px" onclick="listAuction('+i+')">🏷️ 上架拍賣</button></div></div>';
+  }).join(''):'<p style="color:#94a3b8;text-align:center;padding:20px">背包目前沒有閒置裝備（請先卸下武將裝備或開寶箱獲取）。</p>';
+  modal.style.display='flex';
+}
+function meltEquip(i){
+  if(!S.elems)S.elems={weapon:0,armor:0,mount:0};var eq=S.bag[i];if(!eq)return;
+  var gain=Math.max(3,Math.round(eq.bonus/4)+(eq.lv||1)+(eq.ref||0)*15);
+  S.bag.splice(i,1);S.elems[eq.slot]+=gain;
+  log('♻️ 分解 '+eqBadge(eq)+' 獲得 <strong>'+gain+' 個對應元素</strong>！');save(true);openForge();ui();
+}
+function upEquip(i,step){
+  if(!S.elems)S.elems={weapon:0,armor:0,mount:0};var eq=S.bag[i];if(!eq)return;
+  for(var s=0;s<step;s++){var lv=eq.lv||1;if(lv>=100)break;var cost=Math.max(1,Math.ceil(lv/10));if(S.elems[eq.slot]<cost){if(s===0)alert('對應元素不足！需要 '+cost+' 個');break;}S.elems[eq.slot]-=cost;eq.lv=lv+1;}
+  save(true);openForge();ui();
+}
+function fuseEquip(i){
+  var eq=S.bag[i];if(!eq||(eq.lv||1)<100||(eq.ref||0)>=6)return;
+  var j=S.bag.findIndex(function(o,oi){return oi!==i && o.slot===eq.slot && (o.lv||1)>=100 && (o.ref||0)===(eq.ref||0);});
+  if(j===-1)return alert('需要另一件同部位、同精煉階級的 100 等滿等裝備才能融合！');
+  var nextRef=(eq.ref||0)+1;eq.ref=nextRef;eq.lv=1;S.bag.splice(j,1);
+  log('🔥 兩件滿等神兵融合成功！晉升為 '+eqBadge(eq)+'！');save(true);openForge();ui();
+}
+function listAuction(i){
+  var eq=S.bag[i];if(!eq)return;var p=Number(prompt('請設定拍賣黃金價格（兩）：',Math.max(50,eqVal(eq)*3)));
+  if(!p||p<=0)return;if(!S.auctions)S.auctions=new Array();
+  S.bag.splice(i,1);S.auctions.push({eq:eq,price:Math.round(p),seller:'本城領主'});
+  log('🏷️ 已將 '+eqBadge(eq)+' 以 <strong>'+Math.round(p)+' 兩黃金</strong> 上架拍賣市場！');save(true);openForge();ui();
+}
 function openMarket(){
-  if(!S.chests)S.chests=[];if(S.gold===undefined)S.gold=100;document.getElementById('goldVal').textContent=S.gold;
-  document.getElementById('chestList').innerHTML=S.chests.length?S.chests.map(function(c,i){return '<div style="border-bottom:1px solid #1e293b;padding:5px 0"><strong>🎁 '+c.name+'</strong><br><button style="background:#3b82f6;color:#fff;font-size:10px;margin-top:3px" onclick="openChest('+i+')">🗝️ 開箱拿寶物</button> <button style="background:#eab308;color:#000;font-size:10px;margin-top:3px" onclick="sellChest('+i+')">💰 賣出 (+'+c.val+'黃金)</button></div>';}).join(''):'<p style="color:#94a3b8;margin-top:10px">倉庫無寶箱，快攻打山寨吧！</p>';
-  var items=[{n:'🌾 糧食補給包 (+500)',cost:50,fn:'S.food+=500'},{n:'🪵 木材資源包 (+500)',cost:50,fn:'S.wood+=500'},{n:'🪨 石料資源包 (+500)',cost:50,fn:'S.stone+=500'},{n:'⚡ 魯班加速令 (秒完)',cost:120,fn:'if(S.buildQ)S.buildQ.rem=0.1;if(S.resQ)S.resQ.rem=0.1'},{n:'🚩 珍稀開拓錦囊 (+1)',cost:400,fn:'S.kits+=1'},{n:'🗡️ 傳說神兵盲盒',cost:300,fn:'S.bag.push({slot:"weapon",name:"青龍偃月刀",bonus:48})'}];
-  document.getElementById('shopList').innerHTML=items.map(function(it){return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding:4px 0"><span>'+it.n+'</span><button style="background:#10b981;color:#000;font-size:10px" onclick="buyShop('+it.cost+',\''+it.fn.replace(/'/g,"\\'")+'\',\''+it.n+'\')">'+it.cost+'兩買</button></div>';}).join('');
+  if(!S.chests)S.chests=new Array();if(!S.auctions)S.auctions=new Array();if(S.gold===undefined)S.gold=100;document.getElementById('goldVal').textContent=S.gold;
+  document.getElementById('chestList').innerHTML=S.chests.length?S.chests.map(function(c,i){return '<div style="border-bottom:1px solid #1e293b;padding:5px 0"><strong>🎁 '+c.name+'</strong><br><button style="background:#3b82f6;color:#fff;font-size:10px;margin-top:3px" onclick="openChest('+i+')">🗝️ 開箱拿寶物</button> <button style="background:#eab308;color:#000;font-size:10px;margin-top:3px" onclick="sellChest('+i+')">💰 賣出 (+'+c.val+'黃金)</button></div>';}).join(''):'<p style="color:#94a3b8;margin-top:6px">倉庫無寶箱</p>';
+  var aucHtml=S.auctions.map(function(a,ai){return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding:3px 0"><span>'+eqBadge(a.eq)+'</span><div><button style="background:#38bdf8;color:#000;font-size:10px" onclick="buyAuction('+ai+')">'+a.price+'兩成交</button> <button style="background:#475569;color:#fff;font-size:10px" onclick="cancelAuction('+ai+')">下架</button></div></div>';}).join('');
+  var items=new Array({n:'🌾 糧食補給包 (+500)',cost:50,fn:'S.food+=500'},{n:'🪵 木材資源包 (+500)',cost:50,fn:'S.wood+=500'},{n:'🪨 石料資源包 (+500)',cost:50,fn:'S.stone+=500'},{n:'⚡ 魯班加速令 (秒完)',cost:120,fn:'if(S.buildQ)S.buildQ.rem=0.1;if(S.resQ)S.resQ.rem=0.1'},{n:'🚩 珍稀開拓錦囊 (+1)',cost:400,fn:'S.kits+=1'});
+  document.getElementById('shopList').innerHTML='<strong style="color:#38bdf8">🏛️ 自由定價拍賣行</strong><div style="margin:4px 0 8px">'+(aucHtml||'<span style="color:#64748b">無上架物品(可至鍛造屋上架)</span>')+'</div>'+items.map(function(it){return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding:3px 0"><span>'+it.n+'</span><button style="background:#10b981;color:#000;font-size:10px" onclick="buyShop('+it.cost+',\''+it.fn.replace(/'/g,"\\'")+'\',\''+it.n+'\')">'+it.cost+'兩買</button></div>';}).join('');
   document.getElementById('mModal').style.display='flex';
 }
-function openChest(i){var c=S.chests[i];if(!c)return;S.chests.splice(i,1);var pool=new Array({slot:'weapon',name:'百煉精鋼劍',bonus:18},{slot:'armor',name:'犀牛皮甲',bonus:16},{slot:'mount',name:'大宛良駒',bonus:5},{slot:'weapon',name:'古錠雙股劍',bonus:28},{slot:'armor',name:'玄鐵重鎧',bonus:26},{slot:'mount',name:'的盧快馬',bonus:8},{slot:'weapon',name:'丈八蛇矛',bonus:42},{slot:'armor',name:'白銀獅子鎧',bonus:38},{slot:'mount',name:'絕影神駒',bonus:11},{slot:'weapon',name:'方天畫戟',bonus:60},{slot:'armor',name:'黃金鎖子甲',bonus:55},{slot:'mount',name:'赤兔胭脂獸',bonus:15},{slot:'weapon',name:'軒轅斬龍劍',bonus:88},{slot:'armor',name:'九天玄龍甲',bonus:80},{slot:'mount',name:'墨麒麟神獸',bonus:22});var pick=pool.at((c.lv-1)*3+Math.floor(Math.random()*3));S.bag.push(pick);log('✨ 打開【'+c.name+'】獲得神兵：<strong>【'+pick.name+' (+'+pick.bonus+')】</strong>！');save(true);openMarket();ui();}
-function sellChest(i){var c=S.chests[i];if(!c)return;S.chests.splice(i,1);S.gold+=c.val;log('💰 賣出【'+c.name+'】獲得 <strong>'+c.val+' 兩黃金</strong>！');save(true);openMarket();ui();}
+function buyAuction(ai){var a=S.auctions[ai];if(!a)return;if(S.gold<a.price)return alert('黃金不足！');S.gold-=a.price;S.gold+=a.price;S.auctions.splice(ai,1);S.bag.push(a.eq);log('🤝 拍賣成交！獲得 '+eqBadge(a.eq)+'（'+a.price+'兩黃金已入帳）！');save(true);openMarket();ui();}
+function cancelAuction(ai){var a=S.auctions[ai];if(!a)return;S.auctions.splice(ai,1);S.bag.push(a.eq);save(true);openMarket();ui();}
+
+
+// 10偵查、四大戰術配兵、即時試算與交易中心邏輯 上
+
+// 11開寶箱、戰報日記、戰鬥結算與內政指令 下
+function showRewardPopup(chestName, pick){
+  var modal=document.getElementById('rwModal');
+  if(!modal){
+    modal=document.createElement('div');modal.id='rwModal';modal.className='modal';modal.style.zIndex='80';
+    modal.innerHTML='<div class="mcard" style="width:360px;text-align:center;border:2px solid #facc15;box-shadow:0 0 25px rgba(250,204,21,0.4)"><h3 style="color:#facc15;margin-bottom:8px">🎉 獲得稀世珍寶！</h3><div id="rwBody" style="padding:12px 0;font-size:14px;line-height:1.8"></div><button style="width:100%;background:var(--accent);color:#000;padding:8px;margin-top:8px" onclick="document.getElementById(\'rwModal\').style.display=\'none\'">✨ 收入囊中</button></div>';
+    document.body.appendChild(modal);
+  }
+  var sc=pick.slot==='mount'?pick.bonus*4:pick.bonus;
+  var tier=sc>=70?'【全服唯一・傳說名器】':sc>=45?'【史詩珍寶】':sc>=25?'【精良名器】':sc>=12?'【優秀良品】':'【普通制式】';
+  var sName=pick.slot==='weapon'?'攻擊力':pick.slot==='armor'?'防禦力':'行軍速度';
+  document.getElementById('rwBody').innerHTML='<div style="font-size:12px;color:#94a3b8">來源：【'+chestName+'】</div><div style="font-size:18px;margin:6px 0">'+eqBadge(pick)+'</div><div style="font-size:12px;color:#fde047">'+tier+' ｜ '+sName+' +'+pick.bonus+'</div>';
+  modal.style.display='flex';
+}
+function openChest(i){
+  var c=S.chests.at(i);if(!c)return;S.chests.splice(i,1);
+  var pool=new Array({slot:'weapon',name:'百煉精鋼劍',bonus:18,lv:1,ref:0},{slot:'armor',name:'犀牛皮甲',bonus:16,lv:1,ref:0},{slot:'mount',name:'大宛良駒',bonus:5,lv:1,ref:0},{slot:'weapon',name:'古錠雙股劍',bonus:28,lv:1,ref:0},{slot:'armor',name:'玄鐵重鎧',bonus:26,lv:1,ref:0},{slot:'mount',name:'的盧快馬',bonus:8,lv:1,ref:0},{slot:'weapon',name:'丈八蛇矛',bonus:42,lv:1,ref:0},{slot:'armor',name:'白銀獅子鎧',bonus:38,lv:1,ref:0},{slot:'mount',name:'絕影神駒',bonus:11,lv:1,ref:0},{slot:'weapon',name:'方天畫戟',bonus:60,lv:1,ref:0},{slot:'armor',name:'黃金鎖子甲',bonus:55,lv:1,ref:0},{slot:'mount',name:'赤兔胭脂獸',bonus:15,lv:1,ref:0},{slot:'weapon',name:'軒轅斬龍劍',bonus:88,lv:1,ref:0},{slot:'armor',name:'九天玄龍甲',bonus:80,lv:1,ref:0},{slot:'mount',name:'墨麒麟神獸',bonus:22,lv:1,ref:0});
+  var pick=Object.assign({},pool.at((c.lv-1)*3+Math.floor(Math.random()*3)));
+  S.bag.push(pick);log('✨ 打開【'+c.name+'】獲得神兵：'+eqBadge(pick)+'！');
+  save(true);openMarket();ui();showRewardPopup(c.name,pick);
+}
+function sellChest(i){var c=S.chests.at(i);if(!c)return;S.chests.splice(i,1);S.gold+=c.val;log('💰 賣出【'+c.name+'】獲得 <strong>'+c.val+' 兩黃金</strong>！');save(true);openMarket();ui();}
 function buyShop(cost,fnStr,name){if(S.gold<cost)return alert('黃金不足！');S.gold-=cost;eval(fnStr);log('🛒 花費 '+cost+' 兩黃金購買【'+name+'】！');save(true);openMarket();ui();}
 function openReports(){
   if(!S.reports)S.reports=new Array();var modal=document.getElementById('rModal');
@@ -482,127 +630,171 @@ function openReports(){
 }
 function calcBattle(m){
   if(!S.chests)S.chests=new Array();if(!S.reports)S.reports=new Array();var gen=S.people.find(function(p){return p.name===m.gn;})||S.people.at(0),gst=gen?getSt(gen):{atk:30,def:25,spd:12},lv=(m.tile&&m.tile.lv)?m.tile.lv:1;
-  if(m.tile&&((m.tile.cd&&m.tile.cd>0)||m.tile.own)){m.resultTag='撲空';S.reports.unshift('⚠️【友軍捷足先登・全軍安全折返】'+m.gn+' 抵達 ('+m.tx+','+m.ty+')，目標已被友軍攻克！');save(true);renderMarchBox();openReports();return;}
-  var eTp=(m.tile&&m.tile.eTp)?m.tile.eTp:'cav',eAtk=lv*38,ePdef=lv*32,eMdef=lv*18,myDmg=gst.atk*2.5*(m.buffAtk||1),note='',sq=m.squad||S.troops;
-  for(var k in sq){var cnt=sq[k];if(cnt<=0)continue;var db=T.find(function(x){return x.id===k;});if(!db)continue;var isMag=(db.cat==='修女系'||db.id==='c3f'||db.id==='w3b'),defV=isMag?eMdef:ePdef,mult=1;if(db.cat==='弓兵系'&&eTp==='fly'){mult=1.5;note='🏹弓兵剋空騎';}if(isMag&&eTp==='heavy'){mult=1.45;note='🔮法術剋重甲';}if(db.cat==='戰士系'&&eTp==='cav'){mult=1.35;note='🛡️步兵剋騎兵';}if(db.cat==='騎兵系'&&eTp==='arch'){mult=1.35;note='🐎騎兵剋弓兵';}myDmg+=cnt*Math.max(5,(db.a*mult*(m.buffAtk||1))-(defV*0.35));}
-  var ePower=(eAtk*3+ePdef+eMdef),isWin=myDmg>=ePower,capRes=Math.min(Math.round(lv*120*(S.cfg.loot||1)),Math.floor((m.maxLoad||300)/3)),dropChest=null;
-  if(isWin){m.resultTag='大勝';if(gen)gen.lv++;if(m.tile&&m.tile.tp==='bandit'){m.tile.cd=45;var cLv=Math.min(5,Math.max(1,lv-(Math.random()<0.65?1:0))),cNames=new Array('','一級木製寶箱','二級精鐵寶箱','三級秘銀寶箱','四級紫金寶箱','五級傳說龍紋箱');if(Math.random()<0.65)dropChest={lv:cLv,name:cNames.at(cLv),val:cLv*80};}else if(m.tile){m.tile.own=true;}m.loot={f:capRes,w:capRes,st:capRes,chest:dropChest};log('📣 <strong>【全軍大捷】</strong>'+m.gn+' 橫掃 Lv.'+lv+' '+E_NAMES[eTp]+'！搶回糧木石各 '+capRes);}
-  else{m.resultTag='戰敗';for(var k2 in sq){if(sq[k2]>0)sq[k2]=Math.max(0,Math.floor(sq[k2]*0.7));}log('🔥 <strong>【勝敗乃兵家常事】</strong>'+m.gn+' 雖失利仍整軍撤退！');}
-  S.reports.unshift(isWin?('📣【全軍凱旋・大獲全勝！】'+m.gn+' 攻打 ('+m.tx+','+m.ty+') Lv.'+lv+' '+E_NAMES[eTp]+'\n• 發揮：'+(note||'正面碾壓')+' ｜ 主帥晉升 Lv.'+(gen?gen.lv:1)+'\n• 輸出：'+Math.round(myDmg)+' vs 防線 '+ePower+' ｜ 搶回物資各 '+capRes+(dropChest?' ＋ 【'+dropChest.name+'】':'')):('🔥【勝敗乃兵家常事・切勿氣餒！】'+m.gn+' 攻打 ('+m.tx+','+m.ty+') Lv.'+lv+' '+E_NAMES[eTp]+'\n• 戰況：輸出 '+Math.round(myDmg)+' 略遜防線 '+ePower+'，建議研發剋制兵種或混編修女光環！'));
+  if(m.tile&&((m.tile.cd&&m.tile.cd>0)||m.tile.own)){m.resultTag='撲空';S.reports.unshift('⚠️【友軍捷足先登・全軍折返】'+m.gn+' 抵達 ('+m.tx+','+m.ty+')，目標已被攻克！');save(true);renderMarchBox();openReports();return;}
+  var eTp=(m.tile&&m.tile.eTp)?m.tile.eTp:'cav',eAtk=lv*38,ePdef=lv*32,eMdef=lv*18,smithMult=1+bLv('smith')*0.04,myDmg=gst.atk*2.5*(m.buffAtk||1)*smithMult,note='',sq=m.squad||S.troops;
+  for(var k in sq){var cnt=sq[k];if(cnt<=0)continue;var db=T.find(function(x){return x.id===k;});if(!db)continue;var isMag=(db.cat==='修女系'||db.id==='c3f'||db.id==='w3b'),defV=isMag?eMdef:ePdef,mult=1;if(db.cat==='弓兵系'&&eTp==='fly'){mult=1.5;note='🏹弓兵剋空騎';}if(isMag&&eTp==='heavy'){mult=1.45;note='🔮法術剋重甲';}if(db.cat==='戰士系'&&eTp==='cav'){mult=1.35;note='🛡️步兵剋騎兵';}if(db.cat==='騎兵系'&&eTp==='arch'){mult=1.35;note='🐎騎兵剋弓兵';}myDmg+=cnt*Math.max(5,(db.a*mult*(m.buffAtk||1)*smithMult)-(defV*0.35));}
+  var ePower=(eAtk*3+ePdef+eMdef),isWin=myDmg>=ePower,capRes=Math.min(Math.round(lv*140*(S.cfg.loot||1)),Math.floor((m.maxLoad||300)/3)),dropChest=null,relMsg='';
+  if(isWin){
+    m.resultTag='大勝';if(gen)gen.lv++;
+    if(m.tile&&m.tile.tp==='bandit'){m.tile.cd=45;var cLv=Math.min(5,Math.max(1,Math.ceil(lv/18))),cNames=new Array('','一級木製寶箱','二級精鐵寶箱','三級秘銀寶箱','四級紫金寶箱','五級傳說龍紋箱');if(Math.random()<0.7)dropChest={lv:cLv,name:cNames.at(cLv),val:cLv*80};}
+    else if(m.tile){
+      m.tile.own=true;
+      var tMap={town:'縣令',county:'郡守',state:'州刺史',famous:'鎮國大將軍'};
+      if(tMap[m.tile.tp]){S.titleRank=tMap[m.tile.tp];relMsg+=' 晉封官職【'+S.titleRank+'】！';}
+      if(m.tile.tp==='state'||m.tile.tp==='famous'){var relics=new Array({slot:'weapon',name:'傳國玉璽·帝王劍',bonus:120,lv:1,ref:3},{slot:'armor',name:'山河社稷圖鎧',bonus:110,lv:1,ref:3},{slot:'mount',name:'汗血天龍駒',bonus:30,lv:1,ref:3});var rPick=Object.assign({},relics.at(Math.floor(Math.random()*3)));S.bag.push(rPick);relMsg+=' 奪得全服唯一名器【'+rPick.name+'】！';showRewardPopup(m.tile.name,rPick);}
+    }
+    m.loot={f:capRes,w:capRes,st:capRes,chest:dropChest};log('📣 <strong>【全軍大捷】</strong>'+m.gn+' 攻克 '+(m.tile?m.tile.name:'據點')+'！搶回糧木鐵各 '+capRes+relMsg);
+  }else{
+    m.resultTag='戰敗';var healRate=Math.min(0.6,bLv('clinic')*0.1);
+    for(var k2 in sq){if(sq[k2]>0){var lost=sq[k2]-Math.floor(sq[k2]*0.7);sq[k2]=Math.floor(sq[k2]*0.7)+Math.round(lost*healRate);}}
+    log('🔥 <strong>【勝敗乃兵家常事】</strong>'+m.gn+' 撤退，醫舍救回 '+Math.round(healRate*100)+'% 傷兵！');
+  }
+  S.reports.unshift(isWin?('📣【全軍凱旋・大獲全勝！】'+m.gn+' 攻打 ('+m.tx+','+m.ty+') '+(m.tile?m.tile.name:'')+'\n• 發揮：'+(note||'正面碾壓')+' ｜ 主帥晉升 Lv.'+(gen?gen.lv:1)+relMsg+'\n• 輸出：'+Math.round(myDmg)+' vs 防線 '+ePower+' ｜ 掠奪糧木鐵各 '+capRes+(dropChest?' ＋ 【'+dropChest.name+'】':'')):('🔥【勝敗乃兵家常事・切勿氣餒！】'+m.gn+' 攻打 ('+m.tx+','+m.ty+') '+(m.tile?m.tile.name:'')+'\n• 戰況：輸出 '+Math.round(myDmg)+' 略遜防線 '+ePower+'（醫舍已自動治療救回部分傷兵！）'));
   save(true);renderMarchBox();openReports();
 }
-function talk(){var inp=document.getElementById('cmd'),v=inp.value.trim();if(!v)return;inp.value='';log('🗣️ <strong>指令：「'+v+'」</strong>');if(v.indexOf('醫')>-1||v.indexOf('巫')>-1){var isD=v.indexOf('黑巫')>-1,np=addPerson(isD?'黑巫師·莫甘娜':'流亡醫者·白芷',isD?'神秘巫醫':'主治醫者','特殊人才','general',42,20,14);np.sp=isD?'生死由藥...':'快隔離病患！';if(!S.blds.some(function(b){return b.tp==='clinic';}))S.blds.push({name:isD?'迷霧巫醫小屋':'濟世草藥醫館',tp:'clinic',lv:1,x:-45,y:-75});log('✨ <strong>'+np.name+'</strong> 落腳城內建立醫館！');}else if(v.indexOf('共產')>-1){S.regime='集體公社體制';S.morale=Math.min(100,S.morale+8);log('🚩 政體演變為<strong>【集體公社體制】</strong>！');}else if(v.indexOf('議會')>-1){S.regime='議會內閣制';S.morale=Math.min(100,S.morale+6);log('🏛️ 政體演變為<strong>【議會內閣制】</strong>！');}else{var spk=S.people.at(Math.floor(Math.random()*S.people.length));if(spk)spk.sp=v.slice(0,10);log('💬 村民熱烈議論「'+v+'」！');}ui();}
-function nextYr(){S.yr++;sec=0;var b=S.food>30?2+Math.floor(Math.random()*3):0,mig=S.morale>=65?1:S.morale<35?-2:0,dNat=Math.random()<0.35?1:0,dPlg=Math.random()*100<S.cfg.plg?(S.blds.some(function(x){return x.tp==='clinic';})?1:Math.ceil(S.pop*0.12)):0,net=b+mig-dNat-dPlg;S.pop=Math.max(5,S.pop+net);S.people.forEach(function(p){p.age++;});S.food+=35;S.wood+=25;S.stone+=20;document.getElementById('popLog').innerHTML='出生 +'+b+' ｜ 遷徙 '+(mig>=0?'+'+mig:mig)+' ｜ 意外 -'+dNat+' ｜ 瘟疫 -'+dPlg;log('📅 <strong>第 '+S.yr+' 年結算</strong>：人口淨變化 '+(net>=0?'+'+net:net));save(true);ui();}
+function talk(){var inp=document.getElementById('cmd'),v=inp.value.trim();if(!v)return;inp.value='';log('🗣️ <strong>指令：「'+v+'」</strong>');if(v.indexOf('祈福')>-1){prayTemple();return;}if(v.indexOf('共產')>-1){S.regime='集體公社體制';S.morale=Math.min(100,S.morale+8);log('🚩 政體演變為<strong>【集體公社體制】</strong>！');}else if(v.indexOf('議會')>-1){S.regime='議會內閣制';S.morale=Math.min(100,S.morale+6);log('🏛️ 政體演變為<strong>【議會內閣制】</strong>！');}else{var spk=S.people.at(Math.floor(Math.random()*S.people.length));if(spk)spk.sp=v.slice(0,10);log('💬 村民熱烈議論「'+v+'」！');}ui();}
+function nextYr(){S.yr++;sec=0;var cap=getResCap(),b=S.food>30?2+Math.floor(Math.random()*3):0,mig=S.morale>=65?1:S.morale<35?-2:0,dNat=Math.random()<0.35?1:0,dPlg=Math.random()*100<S.cfg.plg?Math.max(0,Math.ceil(S.pop*0.1)-bLv('clinic')):0,net=b+mig-dNat-dPlg;S.pop=Math.max(5,S.pop+net);S.people.forEach(function(p){p.age++;});S.food=Math.min(cap,S.food+40);S.wood=Math.min(cap,S.wood+30);S.stone=Math.min(cap,S.stone+25);document.getElementById('popLog').innerHTML='出生 +'+b+' ｜ 遷徙 '+(mig>=0?'+'+mig:mig)+' ｜ 意外 -'+dNat+' ｜ 瘟疫 -'+dPlg;log('📅 <strong>第 '+S.yr+' 年結算</strong>：人口淨變化 '+(net>=0?'+'+net:net));save(true);ui();}
+
+// 11開寶箱、戰報日記、戰鬥結算與內政指令 上
+
+
+// 12GM 後台、雙保險存檔與滑鼠點擊操作 下
 function openGM(){document.getElementById('gSec').value=S.cfg.sec;document.getElementById('gPlg').value=S.cfg.plg;document.getElementById('gProd').value=S.cfg.prod;document.getElementById('gLoot').value=S.cfg.loot;document.getElementById('gModal').style.display='flex';}
 function applyGM(){S.cfg.sec=Number(document.getElementById('gSec').value)||60;S.cfg.plg=Number(document.getElementById('gPlg').value)||0;S.cfg.prod=Number(document.getElementById('gProd').value)||1;S.cfg.loot=Number(document.getElementById('gLoot').value)||1;document.getElementById('gModal').style.display='none';save(true);log('⚙️ <strong>[GM WOWLL]</strong> 已更新後台數值！');ui();}
-function gmMaxAll(){S.food=999999;S.wood=999999;S.stone=999999;S.gold=99999;S.pop=5000;S.morale=100;S.kits=10;S.clv=5;S.terr=245;S.buildQ=null;S.resQ=null;S.blds.forEach(function(b){b.lv=5;if(b.tp==='citadel')b.name='基本城池官府 Lv.5';});if(!S.researched)S.researched={};T.forEach(function(t){S.researched[t.id]=true;S.troops[t.id]=50;});S.people.forEach(function(p){if(p.role==='general')p.lv=10;});S.bag.push({slot:'weapon',name:'方天畫戟(神)',bonus:80},{slot:'armor',name:'黃金鎖子甲(神)',bonus:70},{slot:'mount',name:'赤兔神駒(神)',bonus:20});document.getElementById('gModal').style.display='none';save(true);ui();log('👑 <strong>[GM WOWLL 終極測試模式]</strong> 已全數拉滿！');}
+function gmMaxAll(){S.food=999999;S.wood=999999;S.stone=999999;S.gold=99999;S.pop=5000;S.morale=100;S.kits=10;S.clv=10;S.terr=220;S.buildQ=null;S.resQ=null;S.blds.forEach(function(b){b.lv=10;});S.outFields.forEach(function(f){f.lv=10;});if(!S.researched)S.researched={};T.forEach(function(t){S.researched[t.id]=true;S.troops[t.id]=80;});S.people.forEach(function(p){if(p.role==='general')p.lv=15;});if(!S.elems)S.elems={weapon:0,armor:0,mount:0};S.elems.weapon+=9999;S.elems.armor+=9999;S.elems.mount+=9999;S.bag.push({slot:'weapon',name:'方天畫戟(神話)',bonus:95,lv:100,ref:6},{slot:'armor',name:'九天玄龍甲(神話)',bonus:85,lv:100,ref:6},{slot:'mount',name:'赤兔神駒(神話)',bonus:25,lv:100,ref:6});document.getElementById('gModal').style.display='none';save(true);ui();log('👑 <strong>[GM WOWLL 終極測試模式]</strong> 已全數拉滿！');}
 function save(s){localStorage.setItem('WOWLL_V22',JSON.stringify(S));var now=new Date(),t=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0')+':'+now.getSeconds().toString().padStart(2,'0');if(document.getElementById('saveTime'))document.getElementById('saveTime').textContent='✅ 已存檔 ('+t+')';if(!s)log('💾 已存檔 ('+t+')！');}
-function exportSave(){save(true);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(new Array(JSON.stringify(S)),{type:'application/json'}));a.download='三國存檔_第'+S.yr+'年.json';a.click();}
-function importSave(e){var f=e.target.files.at(0);if(!f)return;var r=new FileReader();r.onload=function(ev){try{S=JSON.parse(ev.target.result);save(true);ui();log('📥 讀檔成功！');}catch(err){alert('格式錯誤！');}};r.readAsText(f);}
+function exportSave(){save(true);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(new Array(JSON.stringify(S)),{type:'application/json'}));a.download='泡麵三國存檔_第'+S.yr+'年.json';a.click();}
+function importSave(e){var f=e.target.files.at(0);if(!f)return;var r=new FileReader();r.onload=function(ev){try{S=JSON.parse(ev.target.result);syncClassicData();expandMap99();save(true);ui();log('📥 讀檔成功！');}catch(err){alert('格式錯誤！');}};r.readAsText(f);}
 function resetSave(){if(confirm('確定清除存檔重開？')){localStorage.removeItem('WOWLL_V22');location.reload();}}
 function togglePause(){paused=!paused;document.getElementById('pBtn').textContent=paused?'▶ 繼續':'⏸ 暫停';}
-function swView(v){view=v;document.getElementById('bIn').style.background=v==='in'?'var(--blue)':'#1e293b';document.getElementById('bOut').style.background=v==='out'?'var(--blue)':'#1e293b';cam={x:0,y:0,z:1};}
-
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function swView(v){
+  view=v;
+  if(document.getElementById('bIn'))document.getElementById('bIn').style.background=v==='in'?'var(--blue)':'#2c1e16';
+  if(document.getElementById('bRes'))document.getElementById('bRes').style.background=v==='res'?'var(--blue)':'#2c1e16';
+  if(document.getElementById('bOut'))document.getElementById('bOut').style.background=v==='out'?'var(--blue)':'#2c1e16';
+  cam={x:0,y:0,z:1};ui();
+}
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),pDist=0,tMoved=false;
+function hitMap(cx,cy){
+  var r=cv.getBoundingClientRect(),mx=(cx-r.left-cv.width/2-cam.x)/cam.z,my=(cy-r.top-cv.height/2-cam.y)/cam.z;
+  if(view==='in'){
+    var hB=-1;S.blds.forEach(function(b,i){if(Math.abs(mx-b.x)<28&&Math.abs(my-b.y)<22)hB=i;});if(hB>-1){openBld(hB);return;}
+    S.people.forEach(function(v){if(Math.hypot(mx-v.x,my-v.y)<18)focusP(v.id);});
+  }else if(view==='res'){
+    var hF=-1;S.outFields.forEach(function(f,i){if(Math.abs(mx-f.x)<32&&Math.abs(my-f.y)<26)hF=i;});if(hF>-1)openField(hF);
+  }else{
+    S.tiles.forEach(function(t){
+      if(Math.abs(mx-t.x*66)<30&&Math.abs(my-t.y*66)<30){
+        if(t.tp==='plain'){
+          if(t.own)return alert('此處已建立我方分城：【'+t.name+'】！');
+          if(S.kits<1)return alert('無主平原 ('+t.x+','+t.y+')：需持有「🚩 開拓錦囊」方可建立分城！');
+          if(confirm('確定消耗 1 個【🚩 開拓錦囊】在平原 ('+t.x+','+t.y+') 建立全新分城？')){S.kits--;t.own=true;t.tp='subcity';t.name='分城('+t.x+','+t.y+')';if(!S.subCities)S.subCities=new Array();S.subCities.push({x:t.x,y:t.y,name:t.name});log('🚩 消耗開拓錦囊，在世界座標 ('+t.x+','+t.y+') 成功建立【'+t.name+'】！');save(true);ui();}
+          return;
+        }
+        if(t.tp==='subcity')return alert('我方分城：【'+t.name+'】運作繁榮中！');
+        if(t.cd&&t.cd>0)return alert('據點休整冷卻中：'+Math.ceil(t.cd)+'s');
+        if(t.own)return alert('已攻佔此城池：【'+t.name+'】！');
+        openDispatch(t);
+      }
+    });
+  }
+}
 cv.onwheel=function(e){e.preventDefault();cam.z=Math.min(2.5,Math.max(0.4,cam.z*(e.deltaY<0?1.1:0.9)));document.getElementById('zLbl').textContent=Math.round(cam.z*100)+'%';};
-cv.onmousedown=function(e){drag=true;dSt={x:e.clientX-cam.x,y:e.clientY-cam.y};};window.onmouseup=function(){drag=false;};window.onmousemove=function(e){if(drag){cam.x=e.clientX-dSt.x;cam.y=e.clientY-dSt.y;}};
-cv.onclick=function(e){
-  var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left-cv.width/2-cam.x)/cam.z,my=(e.clientY-r.top-cv.height/2-cam.y)/cam.z;
-  if(view==='in'){var hB=-1;S.blds.forEach(function(b,i){if(Math.abs(mx-b.x)<28&&Math.abs(my-b.y)<22)hB=i;});if(hB>-1){openBld(hB);return;}S.people.forEach(function(v){if(Math.hypot(mx-v.x,my-v.y)<16)focusP(v.id);});}
-  else{S.tiles.forEach(function(t){if(Math.abs(mx-t.x*66)<30&&Math.abs(my-t.y*66)<30){if(t.cd&&t.cd>0)return alert('山寨冷卻中：'+Math.ceil(t.cd)+'s');if(t.own)return alert('已佔領此資源地！');openDispatch(t);}});}
-};
+cv.onmousedown=function(e){drag=true;tMoved=false;dSt={x:e.clientX-cam.x,y:e.clientY-cam.y};};window.onmouseup=function(){drag=false;};window.onmousemove=function(e){if(drag){tMoved=true;cam.x=e.clientX-dSt.x;cam.y=e.clientY-dSt.y;}};
+cv.onclick=function(e){if(!tMoved)hitMap(e.clientX,e.clientY);};
+cv.ontouchstart=function(e){e.preventDefault();tMoved=false;if(e.touches.length===1){drag=true;dSt={x:e.touches[0].clientX-cam.x,y:e.touches[0].clientY-cam.y};}else if(e.touches.length===2){drag=false;pDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}};
+cv.ontouchmove=function(e){e.preventDefault();tMoved=true;if(e.touches.length===1&&drag){cam.x=e.touches[0].clientX-dSt.x;cam.y=e.touches[0].clientY-dSt.y;}else if(e.touches.length===2){var nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pDist>0){cam.z=Math.min(2.5,Math.max(0.4,cam.z*(nd/pDist)));document.getElementById('zLbl').textContent=Math.round(cam.z*100)+'%';}pDist=nd;}};
+cv.ontouchend=function(e){if(!tMoved&&e.changedTouches.length===1)hitMap(e.changedTouches[0].clientX,e.changedTouches[0].clientY);drag=false;pDist=0;};
+
+
+// 12GM 後台、雙保險存檔與滑鼠點擊操作 上
+
+// 13計時器與古風飛簷城池美術渲染引擎 下
 setInterval(function(){
   if(paused||document.getElementById('login').style.display!=='none')return;
   sec+=0.2;if(sec>=S.cfg.sec)nextYr();document.getElementById('sec').textContent=Math.floor(sec)+'/'+S.cfg.sec+'s';document.getElementById('pbar').style.width=Math.min(100,(sec/S.cfg.sec)*100)+'%';
-  if(S.buildQ){S.buildQ.rem-=0.2;if(S.buildQ.rem<=0){var b=S.blds.at(S.buildQ.idx);b.lv++;if(b.tp==='citadel'){S.clv=b.lv;S.terr+=20;b.name='基本城池官府 Lv.'+b.lv;if(S.clv===5&&S.kits===0){S.kits++;log('🎁 官府滿級！獲得首個【開拓錦囊】！');}}log('✅ 【'+b.name+'】升至 Lv.'+b.lv+'！');S.buildQ=null;save(true);ui();}}
+  if(S.buildQ){S.buildQ.rem-=0.2;if(S.buildQ.rem<=0){var b=S.blds.at(S.buildQ.idx);b.lv++;if(b.tp==='citadel'){S.clv=b.lv;S.terr=Math.min(240,S.terr+10);if(S.clv===5&&S.kits===0){S.kits++;log('🎁 官府達 Lv.5！獲得首個【開拓錦囊】！');}}log('✅ 【'+b.name+'】升至 Lv.'+b.lv+'！');S.buildQ=null;save(true);ui();}}
   if(S.resQ){S.resQ.rem-=0.2;if(S.resQ.rem<=0){S.researched[S.resQ.id]=true;log('✅ 科技【'+S.resQ.name+'】研發完成！');if(document.getElementById('tModal').style.display==='flex')openTroops();S.resQ=null;save(true);ui();}}
   var qb=document.getElementById('queueBox');if(qb)qb.innerHTML=(S.buildQ?'🔨 施工：'+S.buildQ.name+' ('+Math.ceil(S.buildQ.rem)+'s)<br>':'')+(S.resQ?'🔬 研發：'+S.resQ.name+' ('+Math.ceil(S.resQ.rem)+'s)':'');
   S.tiles.forEach(function(t){if(t.cd&&t.cd>0)t.cd=Math.max(0,t.cd-0.2);});
   var nextM=new Array();S.marches.forEach(function(m){
     if(!m)return;var sTot=Math.max(2,Number(m.tot)||10);m.tot=sTot;m.rem=(Number(m.rem)||0)-0.2;
     if(m.rem<=0){
-      if(m.dir==='go'){m.dir='back';m.rem=sTot;if(m.isScout){if(!S.reports)S.reports=new Array();var ok=Math.random()<0.75;if(ok){m.tile.scouted=true;m.resultTag='偵查成功';S.reports.unshift('🔭【斥候秘報・偵查大成功！】('+m.tx+','+m.ty+') Lv.'+m.tile.lv+' 守軍：'+E_NAMES[m.tile.eTp]);log('🔭 偵查 ('+m.tx+','+m.ty+') 成功！');}else{m.resultTag='偵查失敗';S.reports.unshift('⚠️【斥候失手・偵查失敗撤回】('+m.tx+','+m.ty+') 遭敵軍暗哨發覺！');log('⚠️ 偵查 ('+m.tx+','+m.ty+') 失敗撤回！');}save(true);renderMarchBox();openReports();}else{try{calcBattle(m);}catch(err){console.error(err);}}nextM.push(m);}
-      else{if(m.squad)for(var sk in m.squad)S.troops[sk]=(S.troops[sk]||0)+m.squad[sk];if(m.loot){S.food+=m.loot.f;S.wood+=m.loot.w;S.stone+=m.loot.st;if(m.loot.chest){S.chests.push(m.loot.chest);log('📦 <strong>'+m.gn+'</strong> 帶回物資與【'+m.loot.chest.name+'】！');}else log('🏠 <strong>'+m.gn+'</strong> 凱旋返抵主城！');}else log('🏥 <strong>'+m.gn+'</strong> 返抵主城休整。');ui();}
+      if(m.dir==='go'){m.dir='back';m.rem=sTot;if(m.isScout){if(!S.reports)S.reports=new Array();var ok=Math.random()<0.75;if(ok){m.tile.scouted=true;m.resultTag='偵查成功';S.reports.unshift('🔭【斥候秘報・偵查大成功！】('+m.tx+','+m.ty+') '+(m.tile.name||'')+' 守軍：'+E_NAMES[m.tile.eTp]);log('🔭 偵查 ('+m.tx+','+m.ty+') 成功！');}else{m.resultTag='偵查失敗';S.reports.unshift('⚠️【斥候失手・偵查失敗撤回】('+m.tx+','+m.ty+') 遭敵軍暗哨發覺！');log('⚠️ 偵查 ('+m.tx+','+m.ty+') 失敗撤回！');}save(true);renderMarchBox();openReports();}else{try{calcBattle(m);}catch(err){console.error(err);}}nextM.push(m);}
+      else{var cap=getResCap();if(m.squad)for(var sk in m.squad)S.troops[sk]=(S.troops[sk]||0)+m.squad[sk];if(m.loot){S.food=Math.min(cap,S.food+m.loot.f);S.wood=Math.min(cap,S.wood+m.loot.w);S.stone=Math.min(cap,S.stone+m.loot.st);if(m.loot.chest){S.chests.push(m.loot.chest);log('📦 <strong>'+m.gn+'</strong> 帶回物資與【'+m.loot.chest.name+'】！');}else log('🏠 <strong>'+m.gn+'</strong> 凱旋返抵主城！');}else log('🏥 <strong>'+m.gn+'</strong> 返抵主城休整。');ui();}
     }else nextM.push(m);
   });S.marches=nextM;renderMarchBox();
 },200);
-function drawRoof(x,y,w,h,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-w/2-6,y-h/2);ctx.lineTo(x,y-h/2-14);ctx.lineTo(x+w/2+6,y-h/2);ctx.closePath();ctx.fill();ctx.strokeStyle='#fde047';ctx.lineWidth=1;ctx.stroke();}
+function drawRoof(x,y,w,h,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-w/2-5,y-h/2);ctx.lineTo(x,y-h/2-12);ctx.lineTo(x+w/2+5,y-h/2);ctx.closePath();ctx.fill();ctx.strokeStyle='#fde047';ctx.lineWidth=1;ctx.stroke();}
 function loop(){
   cv.width=cv.parentElement.clientWidth;cv.height=cv.parentElement.clientHeight;ctx.clearRect(0,0,cv.width,cv.height);ctx.save();ctx.translate(cv.width/2+cam.x,cv.height/2+cam.y);ctx.scale(cam.z,cam.z);
   var tick=Date.now()/250;
   if(view==='in'){
-    ctx.fillStyle='#14261c';ctx.fillRect(-S.terr,-S.terr*0.75,S.terr*2,S.terr*1.5);ctx.strokeStyle='#78350f';ctx.lineWidth=8;ctx.strokeRect(-S.terr,-S.terr*0.75,S.terr*2,S.terr*1.5);ctx.strokeStyle='#d97706';ctx.lineWidth=2;ctx.strokeRect(-S.terr,-S.terr*0.75,S.terr*2,S.terr*1.5);
-    var crn=new Array(new Array(-1,-1),new Array(1,-1),new Array(-1,1),new Array(1,1));crn.forEach(function(c){ctx.fillStyle='#92400e';ctx.fillRect(c.at(0)*S.terr-10,c.at(1)*S.terr*0.75-10,20,20);ctx.strokeStyle='#fde047';ctx.strokeRect(c.at(0)*S.terr-10,c.at(1)*S.terr*0.75-10,20,20);});
-    S.blds.forEach(function(b,i){var cW=b.tp==='citadel'?'#7f1d1d':b.tp==='barracks'?'#1e3a8a':b.tp==='farm'?'#14532d':'#3f2e21',cR=b.tp==='citadel'?'#dc2626':b.tp==='barracks'?'#2563eb':b.tp==='farm'?'#16a34a':'#b45309';ctx.fillStyle=cW;ctx.fillRect(b.x-24,b.y-14,48,28);ctx.strokeStyle='#fbbf24';ctx.lineWidth=1;ctx.strokeRect(b.x-24,b.y-14,48,28);drawRoof(b.x,b.y,48,28,cR);var ic=b.tp==='citadel'?'🏯':b.tp==='barracks'?'⚔️':b.tp==='farm'?'🌾':b.tp==='house'?'🏠':b.tp==='work'?'🔨':'🏛️';ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText(ic,b.x,b.y+5);var bTag=(S.buildQ&&S.buildQ.idx===i)?('🔨'+Math.ceil(S.buildQ.rem)+'s'):('Lv.'+b.lv);ctx.fillStyle='#fde047';ctx.font='bold 10px sans-serif';ctx.fillText(bTag,b.x,b.y-30);ctx.fillStyle='#fff';ctx.font='10px sans-serif';ctx.fillText(b.name,b.x,b.y+26);});
-    S.people.forEach(function(v){
-      if(!paused){v.x+=v.vx;v.y+=v.vy;if(Math.abs(v.x)>S.terr*0.85)v.vx*=-1;if(Math.abs(v.y)>S.terr*0.65)v.vy*=-1;}
-      var bob=paused?0:Math.sin(tick+v.x)*1.5;
-      if(v.id===selVid){ctx.beginPath();ctx.arc(v.x,v.y,15,0,Math.PI*2);ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.stroke();}
-      if(v.role==='general'){ctx.fillStyle='#dc2626';ctx.beginPath();ctx.moveTo(v.x,v.y-4+bob);ctx.lineTo(v.x-8,v.y+9+bob);ctx.lineTo(v.x+8,v.y+9+bob);ctx.fill();}
-      ctx.beginPath();ctx.arc(v.x,v.y+bob,6,0,Math.PI*2);ctx.fillStyle=v.role==='general'?'#fbbf24':'#38bdf8';ctx.fill();
-      if(v.role!=='general'){ctx.fillStyle='#d97706';ctx.beginPath();ctx.moveTo(v.x-8,v.y-4+bob);ctx.lineTo(v.x,v.y-10+bob);ctx.lineTo(v.x+8,v.y-4+bob);ctx.fill();}
-      ctx.fillStyle='#fff';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(v.name,v.x,v.y-12+bob);
-      if(v.sp){ctx.fillStyle='#fde047';ctx.fillText(v.sp,v.x,v.y-24+bob);}
+    ctx.fillStyle='#14261c';ctx.fillRect(-S.terr,-S.terr*0.78,S.terr*2,S.terr*1.56);ctx.strokeStyle='#78350f';ctx.lineWidth=8;ctx.strokeRect(-S.terr,-S.terr*0.78,S.terr*2,S.terr*1.56);ctx.strokeStyle='#d97706';ctx.lineWidth=2;ctx.strokeRect(-S.terr,-S.terr*0.78,S.terr*2,S.terr*1.56);
+    var bIcons={citadel:'🏯',store:'📦',cellar:'🕳️',mill:'🌾',lumber:'🪵',smelt:'🔥',market:'⚖️',barracks:'⚔️',stable:'🐎',workshop:'🛠️',rally:'🚩',academy:'🎖️',smith:'⚒️',mason:'🧱',wall:'🏰',post:'驛',clinic:'🏥',temple:'🙏'};
+    S.blds.forEach(function(b,i){
+      var cW=b.cat==='核心資源'?'#14532d':b.cat==='軍事研發'?'#1e3a8a':'#581c87',cR=b.tp==='citadel'?'#dc2626':b.cat==='核心資源'?'#16a34a':b.cat==='軍事研發'?'#2563eb':'#9333ea';
+      ctx.fillStyle=cW;ctx.fillRect(b.x-22,b.y-12,44,24);ctx.strokeStyle='#fbbf24';ctx.lineWidth=1;ctx.strokeRect(b.x-22,b.y-12,44,24);drawRoof(b.x,b.y,44,24,cR);
+      ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(bIcons[b.tp]||'🏛️',b.x,b.y+4);
+      var bTag=(S.buildQ&&S.buildQ.idx===i)?('🔨'+Math.ceil(S.buildQ.rem)+'s'):('Lv.'+b.lv);
+      ctx.fillStyle='#fde047';ctx.font='bold 9px sans-serif';ctx.fillText(bTag,b.x,b.y-26);ctx.fillStyle='#fff';ctx.font='10px sans-serif';ctx.fillText(b.name,b.x,b.y+23);
+    });
+    S.people.forEach(function(v){if(!paused){v.x+=v.vx;v.y+=v.vy;if(Math.abs(v.x)>S.terr*0.85)v.vx*=-1;if(Math.abs(v.y)>S.terr*0.65)v.vy*=-1;}var bob=paused?0:Math.sin(tick+v.x)*1.5;if(v.id===selVid){ctx.beginPath();ctx.arc(v.x,v.y,15,0,Math.PI*2);ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.stroke();}if(v.role==='general'){ctx.fillStyle='#dc2626';ctx.beginPath();ctx.moveTo(v.x,v.y-4+bob);ctx.lineTo(v.x-8,v.y+9+bob);ctx.lineTo(v.x+8,v.y+9+bob);ctx.fill();}ctx.beginPath();ctx.arc(v.x,v.y+bob,6,0,Math.PI*2);ctx.fillStyle=v.role==='general'?'#fbbf24':'#38bdf8';ctx.fill();ctx.fillStyle='#fff';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(v.name,v.x,v.y-12+bob);});
+  }else if(view==='res'){
+    ctx.fillStyle='#1c1917';ctx.fillRect(-200,-135,400,270);ctx.strokeStyle='#d97706';ctx.lineWidth=3;ctx.strokeRect(-200,-135,400,270);
+    ctx.fillStyle='#fde047';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('🌾 個人城池城外資源開發區（點擊任意地塊可升級或改建為農田/林場/鐵礦）',0,-112);
+    S.outFields.forEach(function(f){
+      var bg=f.tp==='farm'?'#14532d':f.tp==='wood'?'#78350f':'#334155',ic=f.tp==='farm'?'🌾農田':f.tp==='wood'?'🌲林場':'⛰️鐵礦';
+      ctx.fillStyle=bg;ctx.fillRect(f.x-30,f.y-24,60,48);ctx.strokeStyle='#fbbf24';ctx.lineWidth=1.5;ctx.strokeRect(f.x-30,f.y-24,60,48);
+      ctx.fillStyle='#fff';ctx.font='11px sans-serif';ctx.fillText(ic,f.x,f.y-3);ctx.fillStyle='#fde047';ctx.font='bold 11px sans-serif';ctx.fillText('Lv.'+f.lv,f.x,f.y+15);
     });
   }else{
+    var lim=49*66+33;ctx.strokeStyle='#f59e0b';ctx.lineWidth=4;ctx.strokeRect(-lim,-lim,lim*2,lim*2);
+    var vW=(cv.width/2)/cam.z+80,vH=(cv.height/2)/cam.z+80,cx=-cam.x/cam.z,cy=-cam.y/cam.z;
     ctx.fillStyle='#065f46';ctx.fillRect(-30,-30,60,60);drawRoof(0,0,60,60,'#d97706');ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('主城',0,5);
+    var tCol={plain:'#14261c',bandit:'#450a0a',npc:'#3b0764',town:'#1e3a8a',county:'#1d4ed8',state:'#7e22ce',famous:'#991b1b',subcity:'#065f46'};
+    var tIc={plain:'🌿',bandit:'🏴‍☠️',npc:'⚔️',town:'🏘️',county:'🏙️',state:'🏛️',famous:'👑',subcity:'🚩'};
     S.tiles.forEach(function(t){
-      var inCd=(t.cd&&t.cd>0),tx=t.x*66,ty=t.y*66;
-      ctx.fillStyle=t.own?'#064e3b':inCd?'#1e293b':t.tp==='bandit'?'#450a0a':t.tp==='food'?'#14532d':t.tp==='wood'?'#064e3b':'#27272a';
-      ctx.fillRect(tx-28,ty-28,56,56);ctx.strokeStyle=t.own?'#10b981':t.tp==='bandit'?'#ef4444':'#475569';ctx.lineWidth=1.5;ctx.strokeRect(tx-28,ty-28,56,56);
-      if(t.tp==='bandit'&&!inCd)drawRoof(tx,ty-4,36,20,'#991b1b');
-      ctx.fillStyle='#fff';ctx.font='11px sans-serif';var ic=t.tp==='food'?'🌾':t.tp==='wood'?'🌲':t.tp==='stone'?'⛰️':'🏴‍☠️';
-      ctx.fillText(inCd?('CD:'+Math.ceil(t.cd)+'s'):((t.scouted?'👁️':'')+ic+'Lv'+t.lv),tx,ty+8);
+      var tx=t.x*66,ty=t.y*66;if(Math.abs(tx-cx)>vW||Math.abs(ty-cy)>vH)return;
+      var inCd=(t.cd&&t.cd>0);ctx.fillStyle=t.own?'#064e3b':inCd?'#1e293b':(tCol[t.tp]||'#14261c');
+      ctx.fillRect(tx-28,ty-28,56,56);ctx.strokeStyle=t.own?'#10b981':t.tp==='famous'?'#facc15':t.tp==='bandit'?'#ef4444':'#334155';ctx.lineWidth=1.5;ctx.strokeRect(tx-28,ty-28,56,56);
+      if((t.tp==='famous'||t.tp==='state'||t.tp==='county'||t.tp==='town')&&!t.own)drawRoof(tx,ty-4,38,18,'#b45309');
+      ctx.fillStyle='#fff';ctx.font='10px sans-serif';
+      var lbl=inCd?('CD:'+Math.ceil(t.cd)+'s'):(t.tp==='plain'?'平原':((t.scouted?'👁️':'')+(tIc[t.tp]||'')+'Lv'+t.lv));
+      ctx.fillText(lbl,tx,ty+6);
+      if(cam.z>=0.85){ctx.fillStyle='#94a3b8';ctx.font='9px sans-serif';ctx.fillText(t.tp==='plain'?(t.x+','+t.y):(t.name||'').slice(0,5),tx,ty+22);}
     });
-    S.marches.forEach(function(m){
-      if(!m||!m.tot)return;ctx.beginPath();ctx.setLineDash(new Array(6,4));ctx.moveTo(0,0);ctx.lineTo(m.tx*66,m.ty*66);
-      ctx.strokeStyle=(m.dir==='back')?'#38bdf8':'#facc15';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash(new Array());
-      var ratio=Math.max(0,Math.min(1,m.rem/m.tot)),p=(m.dir==='back')?ratio:(1-ratio);
-      ctx.font='15px sans-serif';ctx.fillText(m.isScout?'🔭':((m.dir==='back')?'📦':'🐎'),m.tx*66*p,m.ty*66*p+5);
-    });
+    S.marches.forEach(function(m){if(!m||!m.tot)return;ctx.beginPath();ctx.setLineDash(new Array(6,4));ctx.moveTo(0,0);ctx.lineTo(m.tx*66,m.ty*66);ctx.strokeStyle=(m.dir==='back')?'#38bdf8':'#facc15';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash(new Array());var ratio=Math.max(0,Math.min(1,m.rem/m.tot)),p=(m.dir==='back')?ratio:(1-ratio);ctx.font='15px sans-serif';ctx.fillText(m.isScout?'🔭':((m.dir==='back')?'📦':'🐎'),m.tx*66*p,m.ty*66*p+5);});
   }
   ctx.restore();requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 </script>
-<!-- Code injected by live-server -->
-<script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
-</script>
+</body>
+</html>
 
 
-</div></div></body></html>
+// GM公告:測試中
+
+
+
+<!-- 
+📋 《亂世社會演化錄 v2.2》13 模組標準架構表
+
+
+步驟編號	模組標準名稱	裡面包含的核心內容
+第 1 步	網頁基本架構與登入畫面	CSS 介面配色、登入視窗 (#login) 與 GM 帳號 WOWLL 驗證框
+第 2 步	頂部狀態列與左側城池面板	年份進度條、存檔／讀檔按鈕、資源收支、建築列表與行軍面板
+第 3 步	中央地圖、右側名錄與前半部彈窗	畫布 (#cv)、日誌指令框、人物名錄、兵種圖鑑視窗與 GM 後台視窗
+第 4 步	建築資訊、交易中心與出征點將台彈窗	建築升級視窗 (bModal)、黃金市集 (mModal) 與點將配兵視窗 (dModal)
+第 5 步	遊戲初始狀態與 29 兵種資料庫（上半部）	開局資源 (S)、初始建築座標，以及「基礎、騎兵系、戰士系(劍斧)」數值
+第 6 步	29 兵種完整資料庫（下半部）	「戰士系(重甲)、弓兵系、修女法師系」的攻防、速度、負重 (l) 與說明
+第 7 步	登入、世界初始化與左側介面刷新邏輯	start()、initWorld()（地圖生成）與 ui()（數值與資源收支刷新）
+第 8 步	人物詳情、建築升級與招募武將邏輯	人物裝備穿戴、建築點擊升級、開拓錦囊與三國名將招募 (addGen)
+第 9 步	29 兵種研發訓練與出征點將台邏輯	兵種科技研發 (resTroop)、徵兵轉職 (tr) 與開啟點將台 (openDispatch)
+第 10 步	偵查、四大戰術配兵、即時試算與交易中心邏輯	派斥候、全殲滅／快攻／最優／無損配兵、BUFF 試算與交易市集開啟
+第 11 步	開寶箱、戰報日記、戰鬥結算與內政指令	開寶箱抽神兵、軍情戰報日記、雙防互剋戰鬥 (calcBattle) 與年度結算
+第 12 步	GM 後台、雙保險存檔與滑鼠點擊操作	GM 一鍵全滿 (gmMaxAll)、本機與 .json 檔讀寫、畫布縮放與點擊判斷
+第 13 步	計時器與古風飛簷城池美術渲染引擎	0.2 秒核心時鐘 (setInterval)、城內外古風建築與動態人物繪製 (loop)
+ -->
+
